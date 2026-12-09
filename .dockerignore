@@ -1,0 +1,21 @@
+# 只保留镜像需要的源码；排除密钥、数据、日志、测试与产物
+node_modules
+data
+logs
+*.log
+.env
+.env.*
+!.env.example
+.git
+.gitignore
+tmp
+.tmp
+output
+backups
+evidence
+tests
+console
+models
+README.md
+*.bak*
+*.zip

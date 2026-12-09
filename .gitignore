@@ -1,0 +1,35 @@
+# Secrets and local environment
+.env
+.env.*
+!/.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Runtime data and databases
+data/
+**/data/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# Local/generated artifacts
+node_modules/
+**/node_modules/
+.tmp/
+tmp/
+output/
+outputs/
+web/v2-build/
+ui/tests/
+test/
+tests/
+*.log
+*.pid
+*.sock
+*.tmp
+.DS_Store
+Thumbs.db

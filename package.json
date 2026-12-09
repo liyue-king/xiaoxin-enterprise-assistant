@@ -1,0 +1,22 @@
+{
+    "name": "xiaoxin-bot",
+    "version": "0.1.0",
+    "private": true,
+    "type": "module",
+    "main": "src/index.js",
+    "scripts": {
+        "start": "node src/index.js",
+        "test": "node --env-file=tests/.env.legacy --test --test-concurrency=1 \"tests/*.test.js\" \"tests/agent/*.test.js\"",
+        "test:release": "node --env-file=tests/release.env --test --test-concurrency=1 \"tests/release/*.test.js\"",
+        "test:push": "node src/test-push.js"
+    },
+    "dependencies": {
+        "@deepseek-ai/dsh": "0.2.2-rc.5",
+        "@deepseek-ai/dsh-llm-pi-ai": "0.2.2-rc.5",
+        "@deepseek-ai/dsh-sdk-client": "0.2.2-rc.5",
+        "@modelcontextprotocol/sdk": "1.32.2",
+        "@wecom/aibot-node-sdk": "^1.0.7",
+        "dotenv": "^16.4.5",
+        "xlsx": "^0.18.5"
+    }
+}

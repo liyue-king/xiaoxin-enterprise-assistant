@@ -1,0 +1,1538 @@
+{
+    "version":  "2026-11-09.1",
+    "description":  "商机字段目录（《商机扁平维护与HITL-DS增补任务书-20261109》§三）。静态、可版本化。readRoles/writeRoles 为空数组表示『沿用 authz 岗位矩阵的默认策略』；requiredAtStage 中 true 表示该阶段进入前必须已填（累计）。",
+    "stages":  [
+                   "LEAD",
+                   "CONTACTED",
+                   "QUALIFIED",
+                   "PROPOSAL",
+                   "NEGOTIATION",
+                   "SIGNED",
+                   "LOST",
+                   "CLOSED"
+               ],
+    "fields":  [
+                   {
+                       "key":  "opportunityNumber",
+                       "label":  "商机编号",
+                       "type":  "readonly",
+                       "optionSource":  null,
+                       "requiredAtStage":  {
+                                               "LEAD":  false,
+                                               "CONTACTED":  false,
+                                               "QUALIFIED":  false,
+                                               "PROPOSAL":  false,
+                                               "NEGOTIATION":  false,
+                                               "SIGNED":  true,
+                                               "LOST":  false,
+                                               "CLOSED":  true
+                                           },
+                       "readRoles":  [
+                                         "admin",
+                                         "partner",
+                                         "sales",
+                                         "solution",
+                                         "commerce",
+                                         "finance",
+                                         "rd"
+                                     ],
+                       "writeRoles":  [
+
+                                      ],
+                       "confirmationAction":  "opportunity.update_fields",
+                       "validation":  {
+                                          "maxLen":  32
+                                      },
+                       "storageMapping":  {
+                                              "store":  "opportunity_profiles",
+                                              "field":  "number"
+                                          },
+                       "readonly":  true,
+                       "note":  "发号系统生成，派生只读，不可人工写改"
+                   },
+                   {
+                       "key":  "name",
+                       "label":  "商机名称",
+                       "type":  "text",
+                       "optionSource":  null,
+                       "requiredAtStage":  {
+                                               "LEAD":  true,
+                                               "CONTACTED":  true,
+                                               "QUALIFIED":  true,
+                                               "PROPOSAL":  true,
+                                               "NEGOTIATION":  true,
+                                               "SIGNED":  true,
+                                               "LOST":  false,
+                                               "CLOSED":  true
+                                           },
+                       "readRoles":  [
+                                         "admin",
+                                         "partner",
+                                         "sales",
+                                         "solution",
+                                         "commerce",
+                                         "finance",
+                                         "rd"
+                                     ],
+                       "writeRoles":  [
+                                          "admin",
+                                          "partner",
+                                          "sales"
+                                      ],
+                       "confirmationAction":  "opportunity.update_fields",
+                       "validation":  {
+                                          "maxLen":  120
+                                      },
+                       "storageMapping":  {
+                                              "store":  "twenty",
+                                              "field":  "opportunity.name"
+                                          }
+                   },
+                   {
+                       "key":  "customerId",
+                       "label":  "客户",
+                       "type":  "text",
+                       "optionSource":  null,
+                       "requiredAtStage":  {
+                                               "LEAD":  true,
+                                               "CONTACTED":  true,
+                                               "QUALIFIED":  true,
+                                               "PROPOSAL":  true,
+                                               "NEGOTIATION":  true,
+                                               "SIGNED":  true,
+                                               "LOST":  false,
+                                               "CLOSED":  true
+                                           },
+                       "readRoles":  [
+                                         "admin",
+                                         "partner",
+                                         "sales",
+                                         "solution",
+                                         "commerce",
+                                         "finance",
+                                         "rd"
+                                     ],
+                       "writeRoles":  [
+                                          "admin",
+                                          "partner",
+                                          "sales"
+                                      ],
+                       "confirmationAction":  "opportunity.update_fields",
+                       "validation":  {
+                                          "maxLen":  120
+                                      },
+                       "storageMapping":  {
+                                              "store":  "twenty",
+                                              "field":  "opportunity.companyId"
+                                          }
+                   },
+                   {
+                       "key":  "entityId",
+                       "label":  "签约主体",
+                       "type":  "text",
+                       "optionSource":  null,
+                       "requiredAtStage":  {
+                                               "LEAD":  false,
+                                               "CONTACTED":  false,
+                                               "QUALIFIED":  false,
+                                               "PROPOSAL":  false,
+                                               "NEGOTIATION":  false,
+                                               "SIGNED":  true,
+                                               "LOST":  false,
+                                               "CLOSED":  false
+                                           },
+                       "readRoles":  [
+                                         "admin",
+                                         "partner",
+                                         "sales",
+                                         "commerce",
+                                         "finance"
+                                     ],
+                       "writeRoles":  [
+                                          "admin",
+                                          "partner",
+                                          "sales",
+                                          "commerce"
+                                      ],
+                       "confirmationAction":  "opportunity.update_fields",
+                       "validation":  {
+                                          "maxLen":  64
+                                      },
+                       "storageMapping":  {
+                                              "store":  "crm_opp_meta_ext",
+                                              "field":  "entityId"
+                                          }
+                   },
+                   {
+                       "key":  "contactIds",
+                       "label":  "联系人",
+                       "type":  "multiselect",
+                       "optionSource":  null,
+                       "requiredAtStage":  {
+                                               "LEAD":  false,
+                                               "CONTACTED":  true,
+                                               "QUALIFIED":  true,
+                                               "PROPOSAL":  true,
+                                               "NEGOTIATION":  true,
+                                               "SIGNED":  true,
+                                               "LOST":  false,
+                                               "CLOSED":  false
+                                           },
+                       "readRoles":  [
+                                         "admin",
+                                         "partner",
+                                         "sales",
+                                         "solution",
+                                         "commerce"
+                                     ],
+                       "writeRoles":  [
+                                          "admin",
+                                          "partner",
+                                          "sales"
+                                      ],
+                       "confirmationAction":  "opportunity.update_fields",
+                       "validation":  {
+
+                                      },
+                       "storageMapping":  {
+                                              "store":  "crm_opp_meta_ext",
+                                              "field":  "contactIds"
+                                          }
+                   },
+                   {
+                       "key":  "categoryCode",
+                       "label":  "类别码",
+                       "type":  "text",
+                       "optionSource":  "categoryCode",
+                       "requiredAtStage":  {
+                                               "LEAD":  true,
+                                               "CONTACTED":  true,
+                                               "QUALIFIED":  true,
+                                               "PROPOSAL":  true,
+                                               "NEGOTIATION":  true,
+                                               "SIGNED":  true,
+                                               "LOST":  true,
+                                               "CLOSED":  true
+                                           },
+                       "readRoles":  [
+                                         "admin",
+                                         "partner",
+                                         "sales",
+                                         "solution",
+                                         "commerce",
+                                         "finance",
+                                         "rd"
+                                     ],
+                       "writeRoles":  [
+                                          "admin",
+                                          "partner",
+                                          "sales"
+                                      ],
+                       "confirmationAction":  "opportunity.update_fields",
+                       "validation":  {
+                                          "maxLen":  8
+                                      },
+                       "storageMapping":  {
+                                              "store":  "opportunity_profiles",
+                                              "field":  "category_code"
+                                          }
+                   },
+                   {
+                       "key":  "dealType",
+                       "label":  "交易类型",
+                       "type":  "select",
+                       "optionSource":  "dealTypes",
+                       "requiredAtStage":  {
+                                               "LEAD":  false,
+                                               "CONTACTED":  false,
+                                               "QUALIFIED":  true,
+                                               "PROPOSAL":  true,
+                                               "NEGOTIATION":  true,
+                                               "SIGNED":  true,
+                                               "LOST":  false,
+                                               "CLOSED":  false
+                                           },
+                       "readRoles":  [
+                                         "admin",
+                                         "partner",
+                                         "sales",
+                                         "commerce",
+                                         "finance"
+                                     ],
+                       "writeRoles":  [
+                                          "admin",
+                                          "partner",
+                                          "sales"
+                                      ],
+                       "confirmationAction":  "opportunity.update_fields",
+                       "validation":  {
+
+                                      },
+                       "storageMapping":  {
+                                              "store":  "crm_opp_meta_ext",
+                                              "field":  "dealType"
+                                          }
+                   },
+                   {
+                       "key":  "sourceCode",
+                       "label":  "来源",
+                       "type":  "select",
+                       "optionSource":  "sourceCodes",
+                       "requiredAtStage":  {
+                                               "LEAD":  true,
+                                               "CONTACTED":  true,
+                                               "QUALIFIED":  true,
+                                               "PROPOSAL":  true,
+                                               "NEGOTIATION":  true,
+                                               "SIGNED":  true,
+                                               "LOST":  false,
+                                               "CLOSED":  false
+                                           },
+                       "readRoles":  [
+                                         "admin",
+                                         "partner",
+                                         "sales",
+                                         "solution",
+                                         "commerce"
+                                     ],
+                       "writeRoles":  [
+                                          "admin",
+                                          "partner",
+                                          "sales"
+                                      ],
+                       "confirmationAction":  "opportunity.update_fields",
+                       "validation":  {
+
+                                      },
+                       "storageMapping":  {
+                                              "store":  "crm_opp_meta_ext",
+                                              "field":  "sourceCode"
+                                          }
+                   },
+                   {
+                       "key":  "maintenanceOwnerUserid",
+                       "label":  "主维护人",
+                       "type":  "user",
+                       "optionSource":  "user",
+                       "requiredAtStage":  {
+                                               "LEAD":  true,
+                                               "CONTACTED":  true,
+                                               "QUALIFIED":  true,
+                                               "PROPOSAL":  true,
+                                               "NEGOTIATION":  true,
+                                               "SIGNED":  true,
+                                               "LOST":  false,
+                                               "CLOSED":  false
+                                           },
+                       "readRoles":  [
+                                         "admin",
+                                         "partner",
+                                         "sales",
+                                         "solution",
+                                         "commerce",
+                                         "finance",
+                                         "rd"
+                                     ],
+                       "writeRoles":  [
+                                          "admin",
+                                          "partner",
+                                          "sales"
+                                      ],
+                       "confirmationAction":  "opportunity.assign_owner",
+                       "validation":  {
+
+                                      },
+                       "storageMapping":  {
+                                              "store":  "opportunity_profiles",
+                                              "field":  "maintenance_owner_userid"
+                                          }
+                   },
+                   {
+                       "key":  "decisionOwnerUserid",
+                       "label":  "决策负责人",
+                       "type":  "user",
+                       "optionSource":  "user",
+                       "requiredAtStage":  {
+                                               "LEAD":  false,
+                                               "CONTACTED":  true,
+                                               "QUALIFIED":  true,
+                                               "PROPOSAL":  true,
+                                               "NEGOTIATION":  true,
+                                               "SIGNED":  true,
+                                               "LOST":  false,
+                                               "CLOSED":  false
+                                           },
+                       "readRoles":  [
+                                         "admin",
+                                         "partner",
+                                         "sales",
+                                         "solution",
+                                         "commerce",
+                                         "finance"
+                                     ],
+                       "writeRoles":  [
+                                          "admin",
+                                          "partner",
+                                          "sales"
+                                      ],
+                       "confirmationAction":  "opportunity.assign_owner",
+                       "validation":  {
+
+                                      },
+                       "storageMapping":  {
+                                              "store":  "opportunity_profiles",
+                                              "field":  "decision_owner_userid"
+                                          }
+                   },
+                   {
+                       "key":  "collaboratorUserids",
+                       "label":  "协作人",
+                       "type":  "multiselect",
+                       "optionSource":  "user",
+                       "requiredAtStage":  {
+                                               "LEAD":  false,
+                                               "CONTACTED":  false,
+                                               "QUALIFIED":  false,
+                                               "PROPOSAL":  false,
+                                               "NEGOTIATION":  false,
+                                               "SIGNED":  false,
+                                               "LOST":  false,
+                                               "CLOSED":  false
+                                           },
+                       "readRoles":  [
+                                         "admin",
+                                         "partner",
+                                         "sales",
+                                         "solution",
+                                         "commerce",
+                                         "finance",
+                                         "rd"
+                                     ],
+                       "writeRoles":  [
+                                          "admin",
+                                          "partner",
+                                          "sales"
+                                      ],
+                       "confirmationAction":  "opportunity.assign_owner",
+                       "validation":  {
+
+                                      },
+                       "storageMapping":  {
+                                              "store":  "opportunity_members",
+                                              "field":  "role=collaborator"
+                                          }
+                   },
+                   {
+                       "key":  "stage",
+                       "label":  "阶段",
+                       "type":  "select",
+                       "optionSource":  "stage",
+                       "requiredAtStage":  {
+                                               "LEAD":  true,
+                                               "CONTACTED":  true,
+                                               "QUALIFIED":  true,
+                                               "PROPOSAL":  true,
+                                               "NEGOTIATION":  true,
+                                               "SIGNED":  true,
+                                               "LOST":  true,
+                                               "CLOSED":  true
+                                           },
+                       "readRoles":  [
+                                         "admin",
+                                         "partner",
+                                         "sales",
+                                         "solution",
+                                         "commerce",
+                                         "finance",
+                                         "rd"
+                                     ],
+                       "writeRoles":  [
+                                          "admin",
+                                          "partner",
+                                          "sales",
+                                          "commerce"
+                                      ],
+                       "confirmationAction":  "opportunity.manage",
+                       "validation":  {
+
+                                      },
+                       "storageMapping":  {
+                                              "store":  "twenty",
+                                              "field":  "opportunity.stage"
+                                          }
+                   },
+                   {
+                       "key":  "requirementSummary",
+                       "label":  "需求摘要",
+                       "type":  "text",
+                       "optionSource":  null,
+                       "requiredAtStage":  {
+                                               "LEAD":  false,
+                                               "CONTACTED":  true,
+                                               "QUALIFIED":  true,
+                                               "PROPOSAL":  true,
+                                               "NEGOTIATION":  true,
+                                               "SIGNED":  true,
+                                               "LOST":  false,
+                                               "CLOSED":  false
+                                           },
+                       "readRoles":  [
+                                         "admin",
+                                         "partner",
+                                         "sales",
+                                         "solution",
+                                         "commerce"
+                                     ],
+                       "writeRoles":  [
+                                          "admin",
+                                          "partner",
+                                          "sales",
+                                          "solution"
+                                      ],
+                       "confirmationAction":  "opportunity.update_fields",
+                       "validation":  {
+                                          "maxLen":  2000
+                                      },
+                       "storageMapping":  {
+                                              "store":  "crm_opp_meta_ext",
+                                              "field":  "requirementSummary"
+                                          }
+                   },
+                   {
+                       "key":  "budgetStatus",
+                       "label":  "预算状态",
+                       "type":  "select",
+                       "optionSource":  "budgetStatus",
+                       "requiredAtStage":  {
+                                               "LEAD":  false,
+                                               "CONTACTED":  false,
+                                               "QUALIFIED":  true,
+                                               "PROPOSAL":  true,
+                                               "NEGOTIATION":  true,
+                                               "SIGNED":  false,
+                                               "LOST":  false,
+                                               "CLOSED":  false
+                                           },
+                       "readRoles":  [
+                                         "admin",
+                                         "partner",
+                                         "sales",
+                                         "commerce",
+                                         "finance"
+                                     ],
+                       "writeRoles":  [
+                                          "admin",
+                                          "partner",
+                                          "sales"
+                                      ],
+                       "confirmationAction":  "opportunity.update_fields",
+                       "validation":  {
+
+                                      },
+                       "storageMapping":  {
+                                              "store":  "crm_opp_meta_ext",
+                                              "field":  "budgetStatus"
+                                          }
+                   },
+                   {
+                       "key":  "budgetAmount",
+                       "label":  "客户预算",
+                       "type":  "amount",
+                       "optionSource":  null,
+                       "requiredAtStage":  {
+                                               "LEAD":  false,
+                                               "CONTACTED":  false,
+                                               "QUALIFIED":  false,
+                                               "PROPOSAL":  true,
+                                               "NEGOTIATION":  true,
+                                               "SIGNED":  false,
+                                               "LOST":  false,
+                                               "CLOSED":  false
+                                           },
+                       "readRoles":  [
+                                         "admin",
+                                         "partner",
+                                         "sales",
+                                         "finance"
+                                     ],
+                       "writeRoles":  [
+                                          "admin",
+                                          "partner",
+                                          "sales"
+                                      ],
+                       "confirmationAction":  "opportunity.update_fields",
+                       "validation":  {
+                                          "min":  0
+                                      },
+                       "storageMapping":  {
+                                              "store":  "crm_opp_meta_ext",
+                                              "field":  "budgetAmount"
+                                          }
+                   },
+                   {
+                       "key":  "amount",
+                       "label":  "商机金额",
+                       "type":  "amount",
+                       "optionSource":  null,
+                       "requiredAtStage":  {
+                                               "LEAD":  false,
+                                               "CONTACTED":  false,
+                                               "QUALIFIED":  true,
+                                               "PROPOSAL":  true,
+                                               "NEGOTIATION":  true,
+                                               "SIGNED":  true,
+                                               "LOST":  false,
+                                               "CLOSED":  true
+                                           },
+                       "readRoles":  [
+                                         "admin",
+                                         "partner",
+                                         "sales"
+                                     ],
+                       "writeRoles":  [
+                                          "admin",
+                                          "partner",
+                                          "sales"
+                                      ],
+                       "confirmationAction":  "opportunity.update_fields",
+                       "validation":  {
+                                          "min":  0
+                                      },
+                       "storageMapping":  {
+                                              "store":  "twenty",
+                                              "field":  "opportunity.amount",
+                                              "mirror":  {
+                                                             "store":  "crm_opp_meta",
+                                                             "field":  "amount_fen"
+                                                         },
+                                              "authoritative":  "twenty"
+                                          }
+                   },
+                   {
+                       "key":  "closeDate",
+                       "label":  "预计签约日期",
+                       "type":  "date",
+                       "optionSource":  null,
+                       "requiredAtStage":  {
+                                               "LEAD":  false,
+                                               "CONTACTED":  false,
+                                               "QUALIFIED":  false,
+                                               "PROPOSAL":  true,
+                                               "NEGOTIATION":  true,
+                                               "SIGNED":  true,
+                                               "LOST":  false,
+                                               "CLOSED":  false
+                                           },
+                       "readRoles":  [
+                                         "admin",
+                                         "partner",
+                                         "sales",
+                                         "solution",
+                                         "commerce",
+                                         "finance"
+                                     ],
+                       "writeRoles":  [
+                                          "admin",
+                                          "partner",
+                                          "sales"
+                                      ],
+                       "confirmationAction":  "opportunity.update_fields",
+                       "validation":  {
+
+                                      },
+                       "storageMapping":  {
+                                              "store":  "twenty",
+                                              "field":  "opportunity.closeDate"
+                                          }
+                   },
+                   {
+                       "key":  "decisionStatus",
+                       "label":  "决策链状态",
+                       "type":  "select",
+                       "optionSource":  "decisionStatus",
+                       "requiredAtStage":  {
+                                               "LEAD":  false,
+                                               "CONTACTED":  false,
+                                               "QUALIFIED":  true,
+                                               "PROPOSAL":  true,
+                                               "NEGOTIATION":  true,
+                                               "SIGNED":  false,
+                                               "LOST":  false,
+                                               "CLOSED":  false
+                                           },
+                       "readRoles":  [
+                                         "admin",
+                                         "partner",
+                                         "sales",
+                                         "commerce"
+                                     ],
+                       "writeRoles":  [
+                                          "admin",
+                                          "partner",
+                                          "sales"
+                                      ],
+                       "confirmationAction":  "opportunity.update_fields",
+                       "validation":  {
+
+                                      },
+                       "storageMapping":  {
+                                              "store":  "crm_opp_meta_ext",
+                                              "field":  "decisionStatus"
+                                          }
+                   },
+                   {
+                       "key":  "feasibility",
+                       "label":  "可行性",
+                       "type":  "select",
+                       "optionSource":  "feasibility",
+                       "requiredAtStage":  {
+                                               "LEAD":  false,
+                                               "CONTACTED":  false,
+                                               "QUALIFIED":  false,
+                                               "PROPOSAL":  true,
+                                               "NEGOTIATION":  true,
+                                               "SIGNED":  false,
+                                               "LOST":  false,
+                                               "CLOSED":  false
+                                           },
+                       "readRoles":  [
+                                         "admin",
+                                         "partner",
+                                         "sales",
+                                         "solution",
+                                         "rd"
+                                     ],
+                       "writeRoles":  [
+                                          "admin",
+                                          "partner",
+                                          "solution",
+                                          "rd"
+                                      ],
+                       "confirmationAction":  "opportunity.update_fields",
+                       "validation":  {
+
+                                      },
+                       "storageMapping":  {
+                                              "store":  "crm_opp_meta_ext",
+                                              "field":  "feasibility"
+                                          }
+                   },
+                   {
+                       "key":  "sampleStatus",
+                       "label":  "样机状态",
+                       "type":  "select",
+                       "optionSource":  "sampleStatus",
+                       "requiredAtStage":  {
+                                               "LEAD":  false,
+                                               "CONTACTED":  false,
+                                               "QUALIFIED":  false,
+                                               "PROPOSAL":  false,
+                                               "NEGOTIATION":  true,
+                                               "SIGNED":  false,
+                                               "LOST":  false,
+                                               "CLOSED":  false
+                                           },
+                       "readRoles":  [
+                                         "admin",
+                                         "partner",
+                                         "sales",
+                                         "solution",
+                                         "rd"
+                                     ],
+                       "writeRoles":  [
+                                          "admin",
+                                          "partner",
+                                          "solution",
+                                          "rd"
+                                      ],
+                       "confirmationAction":  "opportunity.update_fields",
+                       "validation":  {
+
+                                      },
+                       "storageMapping":  {
+                                              "store":  "crm_opp_meta_ext",
+                                              "field":  "sampleStatus"
+                                          }
+                   },
+                   {
+                       "key":  "solutionStatus",
+                       "label":  "方案状态",
+                       "type":  "select",
+                       "optionSource":  "solutionStatus",
+                       "requiredAtStage":  {
+                                               "LEAD":  false,
+                                               "CONTACTED":  false,
+                                               "QUALIFIED":  false,
+                                               "PROPOSAL":  true,
+                                               "NEGOTIATION":  true,
+                                               "SIGNED":  false,
+                                               "LOST":  false,
+                                               "CLOSED":  false
+                                           },
+                       "readRoles":  [
+                                         "admin",
+                                         "partner",
+                                         "sales",
+                                         "solution"
+                                     ],
+                       "writeRoles":  [
+                                          "admin",
+                                          "partner",
+                                          "solution"
+                                      ],
+                       "confirmationAction":  "opportunity.update_fields",
+                       "validation":  {
+
+                                      },
+                       "storageMapping":  {
+                                              "store":  "crm_opp_meta_ext",
+                                              "field":  "solutionStatus"
+                                          }
+                   },
+                   {
+                       "key":  "quoteStatus",
+                       "label":  "报价状态",
+                       "type":  "select",
+                       "optionSource":  "quoteStatus",
+                       "requiredAtStage":  {
+                                               "LEAD":  false,
+                                               "CONTACTED":  false,
+                                               "QUALIFIED":  false,
+                                               "PROPOSAL":  true,
+                                               "NEGOTIATION":  true,
+                                               "SIGNED":  false,
+                                               "LOST":  false,
+                                               "CLOSED":  false
+                                           },
+                       "readRoles":  [
+                                         "admin",
+                                         "partner",
+                                         "sales",
+                                         "commerce",
+                                         "finance"
+                                     ],
+                       "writeRoles":  [
+                                          "admin",
+                                          "partner",
+                                          "commerce"
+                                      ],
+                       "confirmationAction":  "opportunity.update_fields",
+                       "validation":  {
+
+                                      },
+                       "storageMapping":  {
+                                              "store":  "crm_opp_meta_ext",
+                                              "field":  "quoteStatus"
+                                          }
+                   },
+                   {
+                       "key":  "nextActionType",
+                       "label":  "下一步动作类型",
+                       "type":  "select",
+                       "optionSource":  "nextActionType",
+                       "requiredAtStage":  {
+                                               "LEAD":  false,
+                                               "CONTACTED":  true,
+                                               "QUALIFIED":  true,
+                                               "PROPOSAL":  true,
+                                               "NEGOTIATION":  true,
+                                               "SIGNED":  true,
+                                               "LOST":  false,
+                                               "CLOSED":  false
+                                           },
+                       "readRoles":  [
+                                         "admin",
+                                         "partner",
+                                         "sales",
+                                         "solution",
+                                         "commerce"
+                                     ],
+                       "writeRoles":  [
+                                          "admin",
+                                          "partner",
+                                          "sales",
+                                          "commerce"
+                                      ],
+                       "confirmationAction":  "opportunity.update_fields",
+                       "validation":  {
+
+                                      },
+                       "storageMapping":  {
+                                              "store":  "crm_opp_meta_ext",
+                                              "field":  "nextActionType"
+                                          }
+                   },
+                   {
+                       "key":  "nextStep",
+                       "label":  "下一步说明",
+                       "type":  "text",
+                       "optionSource":  null,
+                       "requiredAtStage":  {
+                                               "LEAD":  false,
+                                               "CONTACTED":  true,
+                                               "QUALIFIED":  true,
+                                               "PROPOSAL":  true,
+                                               "NEGOTIATION":  true,
+                                               "SIGNED":  true,
+                                               "LOST":  false,
+                                               "CLOSED":  false
+                                           },
+                       "readRoles":  [
+                                         "admin",
+                                         "partner",
+                                         "sales",
+                                         "solution",
+                                         "commerce"
+                                     ],
+                       "writeRoles":  [
+                                          "admin",
+                                          "partner",
+                                          "sales",
+                                          "solution",
+                                          "commerce"
+                                      ],
+                       "confirmationAction":  "opportunity.update_fields",
+                       "validation":  {
+                                          "maxLen":  500
+                                      },
+                       "storageMapping":  {
+                                              "store":  "crm_opp_meta_ext",
+                                              "field":  "nextStep"
+                                          }
+                   },
+                   {
+                       "key":  "nextActionOwnerUserid",
+                       "label":  "下一步责任人",
+                       "type":  "user",
+                       "optionSource":  "user",
+                       "requiredAtStage":  {
+                                               "LEAD":  false,
+                                               "CONTACTED":  true,
+                                               "QUALIFIED":  true,
+                                               "PROPOSAL":  true,
+                                               "NEGOTIATION":  true,
+                                               "SIGNED":  true,
+                                               "LOST":  false,
+                                               "CLOSED":  false
+                                           },
+                       "readRoles":  [
+                                         "admin",
+                                         "partner",
+                                         "sales",
+                                         "solution",
+                                         "commerce"
+                                     ],
+                       "writeRoles":  [
+                                          "admin",
+                                          "partner",
+                                          "sales",
+                                          "commerce"
+                                      ],
+                       "confirmationAction":  "opportunity.update_fields",
+                       "validation":  {
+
+                                      },
+                       "storageMapping":  {
+                                              "store":  "crm_opp_meta_ext",
+                                              "field":  "nextActionOwnerUserid"
+                                          }
+                   },
+                   {
+                       "key":  "nextFollowupAt",
+                       "label":  "下次跟进日期",
+                       "type":  "date",
+                       "optionSource":  null,
+                       "requiredAtStage":  {
+                                               "LEAD":  false,
+                                               "CONTACTED":  true,
+                                               "QUALIFIED":  true,
+                                               "PROPOSAL":  true,
+                                               "NEGOTIATION":  true,
+                                               "SIGNED":  true,
+                                               "LOST":  false,
+                                               "CLOSED":  false
+                                           },
+                       "readRoles":  [
+                                         "admin",
+                                         "partner",
+                                         "sales",
+                                         "solution",
+                                         "commerce"
+                                     ],
+                       "writeRoles":  [
+                                          "admin",
+                                          "partner",
+                                          "sales",
+                                          "commerce"
+                                      ],
+                       "confirmationAction":  "opportunity.update_fields",
+                       "validation":  {
+
+                                      },
+                       "storageMapping":  {
+                                              "store":  "opportunity_profiles",
+                                              "field":  "next_followup_at"
+                                          }
+                   },
+                   {
+                       "key":  "riskCodes",
+                       "label":  "风险标签",
+                       "type":  "multiselect",
+                       "optionSource":  "riskCodes",
+                       "requiredAtStage":  {
+                                               "LEAD":  false,
+                                               "CONTACTED":  false,
+                                               "QUALIFIED":  false,
+                                               "PROPOSAL":  true,
+                                               "NEGOTIATION":  true,
+                                               "SIGNED":  false,
+                                               "LOST":  true,
+                                               "CLOSED":  false
+                                           },
+                       "readRoles":  [
+                                         "admin",
+                                         "partner",
+                                         "sales",
+                                         "solution",
+                                         "commerce",
+                                         "finance"
+                                     ],
+                       "writeRoles":  [
+                                          "admin",
+                                          "partner",
+                                          "sales",
+                                          "commerce"
+                                      ],
+                       "confirmationAction":  "opportunity.update_fields",
+                       "validation":  {
+
+                                      },
+                       "storageMapping":  {
+                                              "store":  "crm_opp_meta_ext",
+                                              "field":  "riskCodes"
+                                          }
+                   },
+                   {
+                       "key":  "competitorStatus",
+                       "label":  "竞争态势",
+                       "type":  "select",
+                       "optionSource":  "competitorStatus",
+                       "requiredAtStage":  {
+                                               "LEAD":  false,
+                                               "CONTACTED":  false,
+                                               "QUALIFIED":  false,
+                                               "PROPOSAL":  true,
+                                               "NEGOTIATION":  true,
+                                               "SIGNED":  false,
+                                               "LOST":  false,
+                                               "CLOSED":  false
+                                           },
+                       "readRoles":  [
+                                         "admin",
+                                         "partner",
+                                         "sales",
+                                         "commerce"
+                                     ],
+                       "writeRoles":  [
+                                          "admin",
+                                          "partner",
+                                          "sales",
+                                          "commerce"
+                                      ],
+                       "confirmationAction":  "opportunity.update_fields",
+                       "validation":  {
+
+                                      },
+                       "storageMapping":  {
+                                              "store":  "crm_opp_meta_ext",
+                                              "field":  "competitorStatus"
+                                          }
+                   },
+                   {
+                       "key":  "lostReasonCode",
+                       "label":  "丢单原因",
+                       "type":  "select",
+                       "optionSource":  "lostReasonCode",
+                       "requiredAtStage":  {
+                                               "LEAD":  false,
+                                               "CONTACTED":  false,
+                                               "QUALIFIED":  false,
+                                               "PROPOSAL":  false,
+                                               "NEGOTIATION":  false,
+                                               "SIGNED":  false,
+                                               "LOST":  true,
+                                               "CLOSED":  false
+                                           },
+                       "readRoles":  [
+                                         "admin",
+                                         "partner",
+                                         "sales",
+                                         "commerce",
+                                         "finance"
+                                     ],
+                       "writeRoles":  [
+                                          "admin",
+                                          "partner",
+                                          "sales"
+                                      ],
+                       "confirmationAction":  "opportunity.update_fields",
+                       "validation":  {
+
+                                      },
+                       "storageMapping":  {
+                                              "store":  "sales_lost_events",
+                                              "field":  "reason"
+                                          },
+                       "stateRule":  {
+                                         "onlyWhenStage":  [
+                                                               "LOST"
+                                                           ]
+                                     }
+                   },
+                   {
+                       "key":  "contractSummary",
+                       "label":  "合同摘要",
+                       "type":  "readonly",
+                       "optionSource":  null,
+                       "requiredAtStage":  {
+                                               "LEAD":  false,
+                                               "CONTACTED":  false,
+                                               "QUALIFIED":  false,
+                                               "PROPOSAL":  false,
+                                               "NEGOTIATION":  false,
+                                               "SIGNED":  true,
+                                               "LOST":  false,
+                                               "CLOSED":  false
+                                           },
+                       "readRoles":  [
+                                         "admin",
+                                         "partner",
+                                         "sales",
+                                         "commerce",
+                                         "finance"
+                                     ],
+                       "writeRoles":  [
+
+                                      ],
+                       "confirmationAction":  "opportunity.update_fields",
+                       "validation":  {
+                                          "maxLen":  1000
+                                      },
+                       "storageMapping":  {
+                                              "store":  "crm_opp_meta_ext",
+                                              "field":  "contractSummary"
+                                          },
+                       "readonly":  true,
+                       "note":  "由合同核验流程写入的派生只读字段"
+                   },
+                   {
+                       "key":  "implementationStatus",
+                       "label":  "实施状态",
+                       "type":  "readonly",
+                       "optionSource":  null,
+                       "requiredAtStage":  {
+                                               "LEAD":  false,
+                                               "CONTACTED":  false,
+                                               "QUALIFIED":  false,
+                                               "PROPOSAL":  false,
+                                               "NEGOTIATION":  false,
+                                               "SIGNED":  false,
+                                               "LOST":  false,
+                                               "CLOSED":  false
+                                           },
+                       "readRoles":  [
+                                         "admin",
+                                         "partner",
+                                         "sales",
+                                         "solution",
+                                         "commerce",
+                                         "finance",
+                                         "rd"
+                                     ],
+                       "writeRoles":  [
+
+                                      ],
+                       "confirmationAction":  "opportunity.update_fields",
+                       "validation":  {
+
+                                      },
+                       "storageMapping":  {
+                                              "store":  "crm_opp_meta_ext",
+                                              "field":  "implementationStatus"
+                                          },
+                       "readonly":  true,
+                       "note":  "由实施门禁流程写入的派生只读字段"
+                   },
+                   {
+                       "key":  "procurementProcess",
+                       "label":  "采购流程",
+                       "type":  "select",
+                       "optionSource":  "procurementProcess",
+                       "requiredAtStage":  {
+
+                                           },
+                       "readRoles":  [
+                                         "admin",
+                                         "partner",
+                                         "sales",
+                                         "commerce",
+                                         "solution"
+                                     ],
+                       "writeRoles":  [
+                                          "admin",
+                                          "partner",
+                                          "sales",
+                                          "commerce"
+                                      ],
+                       "confirmationAction":  "opportunity.update_fields",
+                       "validation":  {
+
+                                      },
+                       "storageMapping":  {
+                                              "field":  "procurementProcess",
+                                              "store":  "crm_opp_meta_ext"
+                                          }
+                   },
+                   {
+                       "key":  "remark",
+                       "label":  "备注",
+                       "type":  "text",
+                       "optionSource":  "",
+                       "requiredAtStage":  {
+
+                                           },
+                       "readRoles":  [
+                                         "admin",
+                                         "partner",
+                                         "sales",
+                                         "commerce",
+                                         "solution"
+                                     ],
+                       "writeRoles":  [
+                                          "admin",
+                                          "partner",
+                                          "sales",
+                                          "commerce"
+                                      ],
+                       "confirmationAction":  "opportunity.update_fields",
+                       "validation":  {
+
+                                      },
+                       "storageMapping":  {
+                                              "field":  "remark",
+                                              "store":  "crm_opp_meta_ext"
+                                          }
+                   }
+               ],
+    "options":  {
+                    "dealTypes":  [
+                                      {
+                                          "code":  "NEW_BUILD",
+                                          "label":  "新建"
+                                      },
+                                      {
+                                          "code":  "UPGRADE",
+                                          "label":  "改造升级"
+                                      },
+                                      {
+                                          "code":  "SPARE_PARTS",
+                                          "label":  "备件"
+                                      },
+                                      {
+                                          "code":  "SERVICE",
+                                          "label":  "服务"
+                                      },
+                                      {
+                                          "code":  "RENEWAL",
+                                          "label":  "续约"
+                                      }
+                                  ],
+                    "sourceCodes":  [
+                                        {
+                                            "code":  "REFERRAL",
+                                            "label":  "转介绍"
+                                        },
+                                        {
+                                            "code":  "EXHIBITION",
+                                            "label":  "展会"
+                                        },
+                                        {
+                                            "code":  "INBOUND",
+                                            "label":  "主动咨询"
+                                        },
+                                        {
+                                            "code":  "OUTBOUND",
+                                            "label":  "主动开拓"
+                                        },
+                                        {
+                                            "code":  "OLD_CUSTOMER",
+                                            "label":  "老客户"
+                                        },
+                                        {
+                                            "code":  "PARTNER",
+                                            "label":  "渠道伙伴"
+                                        },
+                                        {
+                                            "code":  "OTHER",
+                                            "label":  "其他"
+                                        }
+                                    ],
+                    "budgetStatus":  [
+                                         {
+                                             "code":  "UNKNOWN",
+                                             "label":  "未了解"
+                                         },
+                                         {
+                                             "code":  "NO_BUDGET",
+                                             "label":  "无预算"
+                                         },
+                                         {
+                                             "code":  "ESTIMATED",
+                                             "label":  "初步估算"
+                                         },
+                                         {
+                                             "code":  "CONFIRMED",
+                                             "label":  "已立项/已批预算"
+                                         }
+                                     ],
+                    "decisionStatus":  [
+                                           {
+                                               "code":  "UNKNOWN",
+                                               "label":  "未识别"
+                                           },
+                                           {
+                                               "code":  "SINGLE",
+                                               "label":  "单人决策"
+                                           },
+                                           {
+                                               "code":  "MULTI",
+                                               "label":  "多人决策"
+                                           },
+                                           {
+                                               "code":  "COMMITTEE",
+                                               "label":  "委员会决策"
+                                           },
+                                           {
+                                               "code":  "LOCKED",
+                                               "label":  "决策链已锁定"
+                                           }
+                                       ],
+                    "feasibility":  [
+                                        {
+                                            "code":  "UNKNOWN",
+                                            "label":  "待评估"
+                                        },
+                                        {
+                                            "code":  "FEASIBLE",
+                                            "label":  "可行"
+                                        },
+                                        {
+                                            "code":  "CONDITIONAL",
+                                            "label":  "有条件可行"
+                                        },
+                                        {
+                                            "code":  "INFEASIBLE",
+                                            "label":  "不可行"
+                                        }
+                                    ],
+                    "sampleStatus":  [
+                                         {
+                                             "code":  "NOT_REQUIRED",
+                                             "label":  "无需样机"
+                                         },
+                                         {
+                                             "code":  "PLANNED",
+                                             "label":  "计划打样"
+                                         },
+                                         {
+                                             "code":  "IN_PROGRESS",
+                                             "label":  "打样中"
+                                         },
+                                         {
+                                             "code":  "PASSED",
+                                             "label":  "样机通过"
+                                         },
+                                         {
+                                             "code":  "FAILED",
+                                             "label":  "样机未通过"
+                                         }
+                                     ],
+                    "solutionStatus":  [
+                                           {
+                                               "code":  "NOT_STARTED",
+                                               "label":  "未开始"
+                                           },
+                                           {
+                                               "code":  "DRAFTING",
+                                               "label":  "编制中"
+                                           },
+                                           {
+                                               "code":  "SUBMITTED",
+                                               "label":  "已提交"
+                                           },
+                                           {
+                                               "code":  "APPROVED",
+                                               "label":  "已定稿"
+                                           },
+                                           {
+                                               "code":  "REVISING",
+                                               "label":  "修订中"
+                                           }
+                                       ],
+                    "quoteStatus":  [
+                                        {
+                                            "code":  "NOT_QUOTED",
+                                            "label":  "未报价"
+                                        },
+                                        {
+                                            "code":  "DRAFTING",
+                                            "label":  "报价编制中"
+                                        },
+                                        {
+                                            "code":  "QUOTED",
+                                            "label":  "已报价"
+                                        },
+                                        {
+                                            "code":  "NEGOTIATING",
+                                            "label":  "价格谈判中"
+                                        },
+                                        {
+                                            "code":  "ACCEPTED",
+                                            "label":  "价格已接受"
+                                        }
+                                    ],
+                    "nextActionType":  [
+                                           {
+                                               "code":  "CALL",
+                                               "label":  "电话沟通"
+                                           },
+                                           {
+                                               "code":  "VISIT",
+                                               "label":  "上门拜访"
+                                           },
+                                           {
+                                               "code":  "DEMO",
+                                               "label":  "演示/样机"
+                                           },
+                                           {
+                                               "code":  "PROPOSAL",
+                                               "label":  "提交方案"
+                                           },
+                                           {
+                                               "code":  "QUOTE",
+                                               "label":  "提交报价"
+                                           },
+                                           {
+                                               "code":  "CONTRACT",
+                                               "label":  "合同谈判"
+                                           },
+                                           {
+                                               "code":  "WAIT",
+                                               "label":  "等待客户反馈"
+                                           },
+                                           {
+                                               "code":  "OTHER",
+                                               "label":  "其他"
+                                           }
+                                       ],
+                    "riskCodes":  [
+                                      {
+                                          "code":  "PRICE",
+                                          "label":  "价格风险"
+                                      },
+                                      {
+                                          "code":  "COMPETITOR",
+                                          "label":  "竞争风险"
+                                      },
+                                      {
+                                          "code":  "TECH",
+                                          "label":  "技术风险"
+                                      },
+                                      {
+                                          "code":  "BUDGET",
+                                          "label":  "预算风险"
+                                      },
+                                      {
+                                          "code":  "DECISION",
+                                          "label":  "决策链风险"
+                                      },
+                                      {
+                                          "code":  "SCHEDULE",
+                                          "label":  "工期风险"
+                                      },
+                                      {
+                                          "code":  "RELATION",
+                                          "label":  "关系风险"
+                                      }
+                                  ],
+                    "lostReasonCode":  [
+                                           {
+                                               "code":  "PRICE",
+                                               "label":  "价格原因"
+                                           },
+                                           {
+                                               "code":  "COMPETITOR",
+                                               "label":  "竞品胜出"
+                                           },
+                                           {
+                                               "code":  "BUDGET",
+                                               "label":  "客户无预算"
+                                           },
+                                           {
+                                               "code":  "DEMAND_GONE",
+                                               "label":  "需求取消"
+                                           },
+                                           {
+                                               "code":  "SHELVED",
+                                               "label":  "项目搁置"
+                                           },
+                                           {
+                                               "code":  "NO_CONTACT",
+                                               "label":  "失联"
+                                           },
+                                           {
+                                               "code":  "OTHER",
+                                               "label":  "其他"
+                                           }
+                                       ],
+                    "competitorStatus":  [
+                                             {
+                                                 "code":  "NONE",
+                                                 "label":  "无明确竞争"
+                                             },
+                                             {
+                                                 "code":  "LEADING",
+                                                 "label":  "我方领先"
+                                             },
+                                             {
+                                                 "code":  "TRAILING",
+                                                 "label":  "我方落后"
+                                             },
+                                             {
+                                                 "code":  "TIED",
+                                                 "label":  "势均力敌"
+                                             },
+                                             {
+                                                 "code":  "UNKNOWN",
+                                                 "label":  "不明"
+                                             }
+                                         ],
+                    "procurementProcess":  [
+                                               {
+                                                   "code":  "NO_TENDER",
+                                                   "label":  "无需招标"
+                                               },
+                                               {
+                                                   "code":  "TENDER",
+                                                   "label":  "需招标"
+                                               },
+                                               {
+                                                   "code":  "UNKNOWN",
+                                                   "label":  "不明"
+                                               }
+                                           ]
+                },
+    "categoryCodeOptions":  {
+                                "note":  "类别码权威来源为 numberSequence.CODE_TO_CATEGORY，此处仅镜像展示；validateEnum 对 categoryCode 走动态源。"
+                            }
+}

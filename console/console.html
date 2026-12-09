@@ -1,0 +1,266 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Xiaoxin 涓€鍙锋満 路 瀵硅瘽寮忔帶鍒跺彴锛圴3 婕旂ず锛?/title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#edf3f6;font-family:"Microsoft YaHei","PingFang SC",sans-serif;color:#17394d;font-size:14px}
+  .toolbar{background:#103447;color:#bad1dc;height:50px;display:flex;align-items:center;gap:18px;padding:0 26px;font-size:12px;position:sticky;top:0;z-index:9}
+  .toolbar b{color:#fff;font-size:14px}
+  .toolbar select{background:#27576b;color:#fff;padding:6px 12px;border-radius:6px;border:0;font:inherit}
+  .toolbar .sp{margin-left:auto}
+  .wrap{padding:26px 30px 20px;max-width:1560px;margin:0 auto}
+  .eyebrow{font-size:12px;color:#10898b;letter-spacing:3px}
+  h1{font-size:26px;margin:8px 0 6px}
+  .sub{font-size:14px;color:#718b9b;margin:0 0 16px}
+  .wb{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:16px}
+  .wbcard{background:#fff;border:1px solid #dbe7ed;border-radius:11px;padding:13px 16px;box-shadow:0 6px 18px #1c43530a}
+  .wbn{font-size:24px;font-weight:700;color:#0d8990}
+  .wbl{font-size:12px;color:#718b9b;margin-top:2px}
+  .cols{display:grid;grid-template-columns:1.18fr 1fr .95fr;gap:20px;align-items:start}
+  .panel{border:1px solid #dbe7ed;background:#fff;border-radius:13px;overflow:hidden;box-shadow:0 9px 28px #1c43530a;display:flex;flex-direction:column}
+  .panelhead{padding:15px 18px;border-bottom:1px solid #e4eef1;background:#f8fbfc;font-weight:700;font-size:15px}
+  .panelhead.teal{background:#e4f3f0;color:#127d80}
+  .chat{background:#f4f7f9;padding:15px 16px;min-height:420px;max-height:62vh;overflow:auto}
+  .msg{margin-bottom:12px;max-width:94%}
+  .msg label{display:block;font-size:10px;color:#8399a6;margin:0 0 4px 3px}
+  .msg>div{background:#fff;border:1px solid #e1e9ee;border-radius:9px;padding:10px 12px;line-height:1.75;font-size:13px;white-space:pre-wrap}
+  .msg.mine{margin-left:30px}
+  .msg.mine>div{background:#dff2ed;border-color:#cbe5dc}
+  .msg.sys{text-align:center;color:#8aa0ad;font-size:11px;margin:10px 0}
+  .panelbody{padding:16px 18px;max-height:62vh;overflow:auto}
+  .block{border:1px solid #e1eaef;background:#f8fafc;border-radius:8px;padding:13px;margin-bottom:12px}
+  .block b{font-size:13px}.block p{font-size:12.5px;color:#658091;line-height:1.9;margin:7px 0 0;white-space:pre-wrap}
+  .slot{color:#127d80;font-weight:700}
+  .miss{color:#c0392b}
+  .actions{display:flex;gap:10px;margin:14px 0}
+  button{font:inherit;padding:9px 15px;background:#fff;color:#416b7b;border:1px solid #cbdde4;border-radius:7px;cursor:pointer}
+  button.primary{background:#0d8990;color:#fff;border-color:#0d8990}
+  button:disabled{opacity:.5;cursor:default}
+  .inputbar{display:flex;gap:8px;padding:12px 16px;border-top:1px solid #e4eef1;background:#fbfdfe}
+  .inputbar input{flex:1;padding:10px 12px;border:1px solid #cbdde4;border-radius:8px;font:inherit}
+  .foot{font-size:12.5px;color:#668293;border-left:3px solid #0e9598;padding:10px 14px;background:#e7f1f4;margin-top:18px;line-height:1.7}
+  .fine{font-size:11px;color:#8ca0ae;display:flex;justify-content:space-between;margin-top:14px}
+</style>
+</head>
+<body>
+<div class="toolbar">
+  <b>涓€鍙锋満 路 瀵硅瘽寮忔帶鍒跺彴</b>
+  <select id="scene">
+    <option value="live">鈻?瀹炴椂瀵硅瘽锛堣嚜宸辫緭鍏ワ級</option>
+    <option value="dialogue">鈶?杈硅亰杈圭珛椤?/option>
+    <option value="memory">鈶?璺ㄥぉ缁亰</option>
+    <option value="handoff">鈶?鍥涜礋璐ｄ汉鎺ュ姏</option>
+  </select>
+  <span class="sp">绂荤嚎婕旂ず 路 瑙勫垯涓庡悗绔竴鑷?路 涓嶅啓鐪熷疄涓氬姟搴?/span>
+</div>
+<div class="wrap">
+  <div class="eyebrow">XIAOXIN 路 CONVERSATIONAL CONSOLE / V3</div>
+  <h1 id="title">涓€鍙ヨ瘽涓€鍙ヨ瘽锛屾妸涓氬姟璇存竻妤?/h1>
+  <p class="sub" id="sub">褰撳墠娑堟伅琛ュ厖鍓嶆枃锛屽厛褰㈡垚鑽夌锛涙寮忕珛椤瑰墠灞曠ず瀹屾暣纭銆傚彲鐩存帴鍦ㄤ笅鏂硅緭鍏ヤ綋楠屻€?/p>
+  <div class="wb" id="wb">
+    <div class="wbcard"><div class="wbn" id="wbOpen">鈥?/div><div class="wbl">鍦ㄥ姙椤圭洰</div></div>
+    <div class="wbcard"><div class="wbn" id="wbTask">鈥?/div><div class="wbl">鎴戠殑寰呭姙</div></div>
+    <div class="wbcard"><div class="wbn" id="wbOver">鈥?/div><div class="wbl">閫炬湡</div></div>
+    <div class="wbcard"><div class="wbn" id="wbCfm">鈥?/div><div class="wbl">寰呯‘璁?/div></div>
+  </div>
+  <div class="cols">
+    <section class="panel">
+      <div class="panelhead" id="leftTitle">浼佷笟寰俊绉佽亰 路 绠＄悊鍛樼敳</div>
+      <div class="chat" id="chat"></div>
+      <div class="inputbar">
+        <input id="inp" placeholder="璇寸偣浠€涔堬紝渚嬪锛氬鎴稟鎯冲仛澶栬妫€娴嬶紝涓嬩釜鏈堜氦浠? autocomplete="off">
+        <button class="primary" id="send">鍙戦€?/button>
+      </div>
+    </section>
+    <section class="panel">
+      <div class="panelhead teal" id="stateTitle">鏈哄櫒浜烘鍦ㄧ淮鎶ょ殑宸ヤ綔鐘舵€?/div>
+      <div class="panelbody" id="state"></div>
+    </section>
+    <section class="panel">
+      <div class="panelhead" id="rightTitle">涓嬩竴姝ワ細璁╂湰浜虹‘璁?/div>
+      <div class="panelbody" id="right"></div>
+    </section>
+  </div>
+  <div class="foot" id="foot">鑳借浣忓凡缁欏瓧娈碉紝鑳界户缁拷闂紱姝ｅ紡鍐欏叆涓庤崏绋挎竻妤氬尯鍒嗐€?/div>
+  <div class="fine"><span>璁捐绀烘剰 路 婕旂ず鏁版嵁 路 闈炰紒寰疄闄呮埅鍥?/span><span>绀轰緥鏅鸿兘 路 瀵硅瘽寮廈ot璇︾粏瀹炴柦鏂规 V3.0</span></div>
+</div>
+<script>
+/* ================= 涓庡悗绔?core/conv 涓€鑷寸殑瑙勫垯锛堢绾垮疄鐜帮級 ================= */
+const SLOTS = ['customer','businessType','workshop','requirement','source','deliveryDate'];
+const OWNERS = ['business','technical','commerce','finance'];
+const SLOT_CN = {customer:'瀹㈡埛',businessType:'绫诲瀷',workshop:'鍖哄煙',requirement:'闇€姹?,source:'鏉ユ簮',deliveryDate:'鐩爣'};
+const OWNER_CN = {business:'涓氬姟',technical:'鎶€鏈?,commerce:'鍟嗗姟',finance:'璐㈠姟'};
+const TYPES = ['宸ヤ笟瑙嗚','SOP瑙嗚AI璇嗗埆','鍙鍖栧钩鍙?,'AGV闆嗘垚'];
+const ASK = {customer:'杩欎欢浜嬫槸鍝釜瀹㈡埛锛?,workshop:'鍦ㄥ摢涓溅闂?鍖哄煙锛?,requirement:'鍏蜂綋瑕佹娴?鍋氫粈涔堬紵',source:'鏉ユ簮鏄粈涔堬紵锛堣€佸鎴?杞粙缁?灞曚細鈥︼級',deliveryDate:'鏈熸湜浠€涔堟椂鍊欏畬鎴愶紵锛堝 11鏈?0鏃ワ級'};
+
+function emptyDraft(){ return {fields:{customer:'',businessType:'',workshop:'',requirement:'',source:'',deliveryDate:''},owners:{business:'',technical:'',commerce:'',finance:''}}; }
+function extractDate(t){
+  let m=t.match(/(\d{4})[-/骞?](\d{1,2})[-/鏈?](\d{1,2})/); if(m)return `${m[1]}-${String(m[2]).padStart(2,'0')}-${String(m[3]).padStart(2,'0')}`;
+  m=t.match(/(\d{1,2})\s*鏈圽s*(\d{1,2})\s*[鏃ュ彿]?/); if(m)return `${new Date().getFullYear()}-${String(m[1]).padStart(2,'0')}-${String(m[2]).padStart(2,'0')}`;
+  return '';
+}
+function ruleSlots(t){
+  const o={}; const d=extractDate(t); if(d)o.deliveryDate=d;
+  for(const bt of TYPES) if(t.includes(bt)) o.businessType=bt;
+  const w=t.match(/([涓€浜屼笁鍥涗簲鍏竷鍏節鍗乗d]+)\s*杞﹂棿/); if(w)o.workshop=`${w[1]}杞﹂棿`;
+  if(/鑰佸鎴穦杞粙缁峾灞曚細|绾夸笂|鐢佃瘽|鏈嬪弸/.test(t)){ const s=t.match(/(鑰佸鎴疯浆浠嬬粛|鑰佸鎴穦杞粙缁峾灞曚細|绾夸笂|鐢佃瘽)/); if(s)o.source=s[1]; }
+  const c=t.match(/(瀹㈡埛[0-9A-Za-z涓€浜屼笁鍥涗簲鍏竷鍏節鍗乚+)/)||t.match(/^([^\s锛?銆俔{2,12}?)(?:鎯硘瑕亅闇€瑕亅甯屾湜)/); if(c)o.customer=c[1];
+  const corr=t.match(/涓嶆槸[^锛?鏄痌{1,20}[锛?]?\s*[鏄敼]([\u4e00-\u9fa5A-Za-z0-9]{1,20})(?:锛寍,|銆倈$)/);
+  if(corr&&/瀹㈡埛/.test(corr[1])){ const m=corr[1].match(/瀹㈡埛[0-9A-Za-z涓€-鍗乚+/); o.customer=m?m[0]:corr[1]; }
+  if(/妫€娴媩璇嗗埆|缂洪櫡|鍒掍激|缂轰欢|澶栬|娴嬮噺|鍒嗘嫞/.test(t)){
+    let rq=t.replace(/^(瀹㈡埛[0-9A-Za-z涓€浜屼笁鍥涗簲鍏竷鍏節鍗乚+)/,'').replace(/^(鎯硘瑕亅闇€瑕亅甯屾湜)/,'');
+    const rm=rq.match(/((?:鎯冲仛|鍋殀瑕亅闇€瑕亅鏌妫€娴媩璇嗗埆)?[^锛?銆傦紱;]*(?:妫€娴媩璇嗗埆|缂洪櫡|鍒掍激|缂轰欢|澶栬|娴嬮噺|鍒嗘嫞)[^锛?銆傦紱;]*)/);
+    o.requirement=(rm?rm[1]:rq).replace(/^(鎯硘瑕亅闇€瑕亅甯屾湜|鍋?/,'').trim().slice(0,30);
+  }
+  return o;
+}
+function ruleOwners(t){
+  const o={}; const g=(label)=>{ const m=t.match(new RegExp(label+'\\s*(?:鏄瘄涓簗:|锛??\\s*([\\u4e00-\\u9fa5A-Za-z]{1,6}?)(?=涓氬姟|鎶€鏈瘄鍟嗗姟|璐㈠姟|锛寍,|銆倈锛泑;|$|\\s)')); if(!m)return''; let v=m[1].trim(); if(v==='鎴?)v='绠＄悊鍛樼敳'; return v; };
+  const b=g('涓氬姟'),te=g('鎶€鏈?),c=g('鍟嗗姟'),f=g('璐㈠姟'); if(b)o.business=b; if(te)o.technical=te; if(c)o.commerce=c; if(f)o.finance=f; return o;
+}
+function mergeSlots(d,up){ const fields={...d.fields}; for(const k of SLOTS){const v=up[k]; if(v!==undefined&&v!==null&&String(v).trim()!=='')fields[k]=String(v).trim();}
+  if(fields.businessType){const hit=TYPES.find(x=>x===fields.businessType)||TYPES.find(x=>fields.businessType.includes(x)); if(hit)fields.businessType=hit;}
+  const owners={...d.owners}; if(up.owners){for(const[k,v]of Object.entries(up.owners)){if(v&&String(v).trim())owners[k]=String(v).trim();}}
+  return {fields,owners}; }
+function missingFields(d){ return SLOTS.filter(k=>!d.fields[k]); }
+function missingOwners(d){ return OWNERS.filter(k=>!d.owners[k]); }
+function looksIntake(t){ if(isCmd(t))return false; return /瀹㈡埛|鎯冲仛|闇€瑕亅瑕佹娴媩妫€娴媩璇嗗埆|缂洪櫡|浜や粯|杞﹂棿|鐜板満|绔嬮」|涓€涓」鐩?.test(t); }
+function isCmd(t){ return /^(鎴戠殑浠诲姟|鎴戠殑閫炬湡|椤圭洰$|鍟嗘満|鍋滄粸|甯姪|宸ヤ綔鍙皘缁勭粐鏋舵瀯|鐭ヨ瘑搴搢璐㈠姟鍙拌处|寰呭紑绁▅寰呮敹娆緗鎻愭姤璧勬枡|鐧昏鍚堝悓)/.test(t); }
+function hasPending(){ return st.draft && missingFields(st.draft).length===0 && missingOwners(st.draft).length===0; }
+function payloadHash(d){ return JSON.stringify(d); }
+
+/* ================= 鐘舵€佹満 ================= */
+let st; // {draft, pending:null|{hash,id}, confirmed}
+function reset(){ st={draft:null, pending:null, confirmed:null, log:[]}; }
+
+/* ================= 鍦烘櫙鏁版嵁 ================= */
+const SCENES = {
+  dialogue:{title:'涓€鍙ユ帴涓€鍙ワ紝閫愭鎶婁笟鍔¤娓呮',sub:'褰撳墠娑堟伅琛ュ厖鍓嶆枃锛屽厛褰㈡垚鑽夌锛涙寮忕珛椤瑰墠灞曠ず瀹屾暣纭銆?,
+    msgs:[['鎴?,'瀹㈡埛A鎯冲仛澶栬妫€娴嬶紝涓嬩釜鏈堜氦浠樸€?],['涓€鍙锋満','鍏堟暣鐞嗕负闇€姹傝崏绋裤€傚叿浣撳湪鍝釜杞﹂棿锛熻妫€娴嬩粈涔堢己闄凤紵'],['鎴?,'浜岃溅闂达紝鏌ュ垝浼ゅ拰缂轰欢銆?],['涓€鍙锋満','宸茶ˉ鍒板綋鍓嶈崏绋裤€傛潵婧愭槸浠€涔堬紵浜や粯鐩爣鍜屽叿浣撴棩鏈熻繕闇€纭銆?],['鎴?,'鑰佸鎴疯浆浠嬬粛銆?1鏈?0鏃ュ墠瀹屾垚鐜板満娴嬭瘯銆?],['涓€鍙锋満','鍏」宸查綈銆備笟鍔°€佹妧鏈€佸晢鍔°€佽储鍔″洓浣嶈礋璐ｄ汉鍒嗗埆鏄皝锛?],['鎴?,'涓氬姟鎴戯紝鎶€鏈柟妗堝伐绋嬪笀绀轰緥锛屽晢鍔″晢鍔′笓鍛樼ず渚嬶紝璐㈠姟璐㈠姟涓撳憳绀轰緥銆?],['涓€鍙锋満','灏嗘寜姝ょ珛椤癸細瀹㈡埛A-宸ヤ笟瑙嗚-浜岃溅闂?01锛屽苟涓烘柟妗堝伐绋嬪笀绀轰緥鐢熸垚鎶€鏈换鍔°€傜‘璁ゅ垱寤哄悧锛?]],
+    note:'杩欐槸銆岃竟鑱婅竟绔嬮」銆嶇殑鏁堟灉銆傚乏渚у垏鎹㈠満鏅悗锛屽彲鍐嶅垏鍥炪€屽疄鏃跺璇濄€嶈嚜宸辫緭鍏ャ€?},
+  memory:{title:'闅斿ぉ鍐嶉棶锛屼篃鑳芥帴鍥炲師鏉ョ殑璇濋',sub:'鍘嗗彶甯姪鐞嗚В鈥滄槰澶╅偅涓€濓紱鏈€鏂伴」鐩褰曞洖绛斺€滅幇鍦ㄦ€庝箞鏍封€濄€?,
+    msgs:[['鎴?,'瀹㈡埛A鐨勬柟妗堣繕缂轰粈涔堬紵'],['涓€鍙锋満','鐩墠缂虹幇鍦鸿妭鎷嶅拰鐜板満鐓х墖銆傛柟妗堣礋璐ｄ汉鏄柟妗堝伐绋嬪笀绀轰緥銆?],['sys','娆℃棩 路 鏈嶅姟宸查噸鍚?],['鎴?,'鏄ㄥぉ閭ｄ釜椤圭洰锛岀幇鍦ㄨ繕缂轰粈涔堬紵'],['涓€鍙锋満','鏄ㄥぉ璁ㄨ鐨勬槸瀹㈡埛A浜岃溅闂存娴嬨€備粖澶╅噸鏂版牳瀵癸細鐓х墖宸茶ˉ榻愶紝鐜板満鑺傛媿浠嶇己銆?]],
+    note:'鎽樿鏉ヨ嚜鎸佷箙鍘嗗彶锛堢嚎绱級锛涢」鐩幇鐘舵潵鑷疄鏃朵笟鍔¤褰曪紝閲嶆柊鏌ヨ锛屼笉鐓ф惉鏃х瓟妗堛€?},
+  handoff:{title:'鍥涗釜璐熻矗浜猴紝鍦ㄥ悇鑷鑱婇噷鎺ュ姏',sub:'璺ㄤ汉鍏变韩椤圭洰浜嬪疄鍜屼氦浠樺寘锛屾瘡涓汉淇濈暀鐙珛浼氳瘽銆?,
+    msgs:[['涓€鍙锋満','瀹㈡埛A鏂规浠诲姟宸叉寚娲剧粰浣狅紙鎶€鏈礋璐ｄ汉锛夈€傞渶姹傚熀绾垮拰鏈熸湜浜や粯鏃堕棿宸插叧鑱斻€?],['鏂规宸ョ▼甯堢ず渚?,'瀹㈡埛鍏蜂綋瑕佹娴嬩粈涔堬紵'],['涓€鍙锋満','浜岃溅闂存娴嬪垝浼ゅ拰缂轰欢銆傜幇鍦鸿妭鎷嶄粛寰呰ˉ鍏呫€備緷鎹細宸茬‘璁ら渶姹傚熀绾裤€?],['鏂规宸ョ▼甯堢ず渚?,'鏂规V1鍜孊OM鍑嗗濂戒簡锛屼氦缁欏晢鍔′笓鍛樼ず渚嬪鏍搞€?],['涓€鍙锋満','宸插噯澶囨彁浜ら瑙堬細鎶€鏈柟妗圴1銆佸晢鍔℃憳瑕併€佽幏鍑嗕及绠楄祫鏂欍€傜‘璁ゆ彁浜わ紵']],
+    note:'姣忛」鐩洓涓敮涓€璐ｄ换妲戒綅锛涙帴鍗曘€佹彁浜ゃ€佸鎵归兘缁戝畾鍏蜂綋浜哄拰鐗堟湰銆?}
+};
+
+/* ================= 娓叉煋 ================= */
+const $=id=>document.getElementById(id);
+function el(html){const d=document.createElement('div');d.innerHTML=html.trim();return d.firstChild;}
+function renderChat(){
+  const c=$('chat'); c.innerHTML='';
+  for(const m of st.log){
+    if(m[0]==='sys'){ c.appendChild(el(`<div class="msg sys">${m[1]}</div>`)); continue; }
+    const who=m[0]==='鎴??'鎴?:m[0];
+    const cls=(m[0]==='鎴?)?'msg mine':'msg';
+    const label=(m[0]==='鎴?)?'绠＄悊鍛樼敳':m[0];
+    const node=el(`<div class="${cls}"><label>${label}</label><div></div></div>`);
+    node.querySelector('div').textContent=m[1];
+    c.appendChild(node);
+  }
+  c.scrollTop=c.scrollHeight;
+}
+function renderState(){
+  const s=$('state'); const d=st.draft;
+  if(!d){ s.innerHTML='<div class="block"><b>褰撳墠璇濋</b><p>锛堢┖锛夎涓€鍙ラ渶姹傦紝鎴戞潵寤烘。銆?/p></div>'; return; }
+  const f=d.fields,o=d.owners;
+  const line=(k,v)=>`<span class="${v?'slot':'miss'}">${SLOT_CN[k]}锛?{v||'鏈～'}</span>`;
+  const ol=(k,v)=>`<span class="${v?'slot':'miss'}">${OWNER_CN[k]}锛?{v||'鏈～'}</span>`;
+  s.innerHTML=
+    `<div class="block"><b>褰撳墠璇濋</b><p>${f.customer?f.customer+' 路 ':'鏂?}闇€姹傝崏绋?/p></div>`+
+    `<div class="block"><b>鑽夌鍐呭锛堝叚椤癸級</b><p>${SLOTS.map(k=>line(k,f[k])).join('<br>')}</p></div>`+
+    `<div class="block"><b>鍥涗綅璐熻矗浜?/b><p>${OWNERS.map(k=>ol(k,o[k])).join('<br>')}</p></div>`;
+}
+function renderRight(){
+  const s=$('right'); const d=st.draft;
+  if(st.confirmed){ s.innerHTML=`<div class="block"><b>鉁?宸插垱寤虹珛椤?/b><p>缂栧彿 ${st.confirmed}</p></div>`; return; }
+  if(!d){ s.innerHTML='<div class="block"><b>涓嬩竴姝?/b><p>鍏堝憡璇夋垜瀹㈡埛涓庨渶姹傦紝鎴戦€愰」琛ラ棶銆?/p></div>'; return; }
+  const mf=missingFields(d), mo=missingOwners(d);
+  if(mf.length||mo.length){
+    s.innerHTML=`<div class="block"><b>杩橀渶琛ュ厖</b><p>${[...mf.map(k=>SLOT_CN[k]),...mo.map(k=>OWNER_CN[k]+'璐熻矗浜?)].map(x=>'<span class="miss">'+x+'</span>').join('銆?)}</p></div>`+
+      `<div class="block"><b>瑙勫垯</b><p>鍏」涓庡洓璐熻矗浜轰笉榻愶紝涓嶇敓鎴愮紪鍙枫€佷笉娲惧崟銆?/p></div>`;
+    return;
+  }
+  // 榻愬叏 鈫?纭
+  s.innerHTML=
+    `<div class="block"><b>绔嬮」纭棰勮</b><p>灏嗗垱寤?${d.fields.customer}-${d.fields.businessType}-${d.fields.workshop}-NN锛屽苟涓恒€?{d.owners.technical}銆嶇敓鎴愭妧鏈换鍔°€?/p></div>`+
+    `<div class="actions"><button id="btnMod">缁х画淇敼</button><button class="primary" id="btnOk">纭绔嬮」</button></div>`+
+    `<div class="block"><b>濡傛灉鐢ㄦ埛鏀规棩鏈?/b><p>鏇存柊鑽夌锛屽師纭澶辨晥锛涢噸鏂板睍绀烘渶缁堝唴瀹广€?/p></div>`+
+    `<div class="block"><b>杩欐椂灏氭湭鍙戠敓浠€涔?/b><p>娌℃湁姝ｅ紡缂栧彿锛涙病鏈夊澶栧彂閫侊紱娌℃湁鎶婅崏绋垮綋姝ｅ紡椤圭洰銆?/p></div>`;
+  const ok=$('btnOk'), mod=$('btnMod');
+  if(ok) ok.onclick=()=>{ st.confirmed='XM-'+new Date().toISOString().slice(0,10).replace(/-/g,'')+'-01'; st.log.push(['sys','宸插垱寤洪」鐩苟鐢熸垚缂栧彿锛屽洓璐熻矗浜虹粦瀹氾紝鎶€鏈换鍔¤褰曘€?]); refresh(); };
+  if(mod) mod.onclick=()=>{ doc('缁х画淇敼璇风洿鎺ヨ锛屼緥濡傘€屾棩鏈熸敼鎴?2鏈?鏃ャ€嶃€屼笉鏄鎴稟锛屾槸瀹㈡埛B銆嶃€?); };
+}
+function refresh(){ renderChat(); renderState(); renderRight(); const sc=SCENES[current]; $('foot').textContent=(sc&&sc.note)||'鑳借浣忓凡缁欏瓧娈碉紝鑳界户缁拷闂紱姝ｅ紡鍐欏叆涓庤崏绋挎竻妤氬尯鍒嗐€?; renderWB(); }
+function renderWB(){
+  // 宸ヤ綔鍙颁晶鏍忥紙婕旂ず鏁板€硷紝闅忓綋鍓嶄細璇濈姸鎬佽仈鍔?寰呯‘璁?锛?
+  $('wbOpen').textContent = '23';
+  $('wbTask').textContent = '0';
+  $('wbOver').textContent = '5';
+  const cfm = (st.draft && missingFields(st.draft).length===0 && missingOwners(st.draft).length===0 && !st.confirmed) ? '1' : (st.confirmed?'0':'0');
+  $('wbCfm').textContent = cfm;
+}
+
+/* ================= 瀵硅瘽鏍稿績锛氬鐞嗕竴鏉＄敤鎴疯緭鍏?================= */
+function handle(text){
+  st.log.push(['鎴?,text]);
+  const t=text.trim();
+  // 甯姪
+  if(/^(甯姪|help|\?|锛?$/i.test(t)){ st.log.push(['涓€鍙锋満','鐩存帴璇撮渶姹傚嵆鍙珛椤癸紱涔熷彲闂€岄」鐩€嶃€屾垜鐨勪换鍔°€嶃€屽晢鏈恒€嶃€傛垜杈硅亰杈规敹闆嗭紝涓嶉綈浼氳拷闂€?]); return refresh(); }
+  // 纭
+  if(/^(纭|纭绔嬮」|灏辨寜杩欎釜寤簗灏辫繖涓獆鍙互)$/.test(t)){
+    if(hasPending()){ st.confirmed='XM-'+new Date().toISOString().slice(0,10).replace(/-/g,'')+'-01'; st.log.push(['sys','宸插垱寤洪」鐩苟鐢熸垚缂栧彿锛屽洓璐熻矗浜虹粦瀹氾紝鎶€鏈换鍔¤褰曘€?]); }
+    else st.log.push(['涓€鍙锋満','褰撳墠娌℃湁鍙‘璁ょ殑绔嬮」銆?]);
+    return refresh();
+  }
+  // 鍙栨秷
+  if(/^(鍙栨秷|绠椾簡|涓嶇敤浜?$/.test(t)){ if(st.pending)st.pending=null; st.draft=null; st.log.push(['涓€鍙锋満','宸插彇娑堬紝鏈墽琛屼换浣曟寮忓姩浣溿€?]); return refresh(); }
+  // 鍛戒护绫伙紙婕旂ず锛氫粎鎻愮ず璧板懡浠ゅ眰锛?
+  if(isCmd(t)){ st.log.push(['涓€鍙锋満','锛堟煡璇?鍛戒护锛?+t+'锛夋紨绀洪〉涓嶈繛鍚庣锛涚湡瀹炵郴缁熶細璧板懡浠ゅ伐鍏峰眰杩斿洖瀹炴椂缁撴灉銆?]); return refresh(); }
+  // 绔嬮」鏀堕泦
+  if(st.draft || looksIntake(t)){
+    const merged=mergeSlots(st.draft||emptyDraft(), {...ruleSlots(t), owners:ruleOwners(t)});
+    st.draft=merged;
+    const mf=missingFields(merged), mo=missingOwners(merged);
+    const inval = st.pending ? '锛堝唴瀹瑰凡鏇存柊锛屼箣鍓嶇殑纭宸插け鏁堬紝璇蜂互鏈€鏂板唴瀹逛负鍑嗐€傦級' : '';
+    st.pending=null;
+    if(mf.length){ const nxt=['customer','workshop','requirement','source','deliveryDate'].find(k=>mf.includes(k)); st.log.push(['涓€鍙锋満',`宸茶ˉ鍒板綋鍓嶈崏绋裤€?{ASK[nxt]||'璇风户缁ˉ鍏呫€?}`+inval]); }
+    else if(mo.length){ st.log.push(['涓€鍙锋満',`鍏」宸查綈銆傚洓浣嶈礋璐ｄ汉鍒嗗埆鏄皝锛燂紙缂猴細${mo.map(k=>OWNER_CN[k]).join('銆?)}锛塡n渚嬶細涓氬姟鎴戯紝鎶€鏈柟妗堝伐绋嬪笀绀轰緥锛屽晢鍔″晢鍔′笓鍛樼ず渚嬶紝璐㈠姟璐㈠姟涓撳憳绀轰緥銆俙+inval]); }
+    else { st.pending={hash:payloadHash(merged)}; st.log.push(['涓€鍙锋満','鑽夋宸查綈锛岃纭锛氫互涓嬪皢绔嬮」骞剁敓鎴愮紪鍙枫€佹淳鎶€鏈换鍔°€?+inval]); }
+    return refresh();
+  }
+  st.log.push(['涓€鍙锋満','鎴戝彲浠ュ府浣犵珛椤广€佹煡杩涘睍銆佺湅浠诲姟銆傝涓嶈寮€濮嬫弿杩颁竴涓鎴烽渶姹傦紵']);
+  refresh();
+}
+function doc(msg){ st.log.push(['sys',msg]); refresh(); }
+
+/* ================= 鍦烘櫙鍒囨崲 ================= */
+let current='live';
+function loadScene(id){
+  current=id; reset();
+  const s=SCENES[id];
+  if(!s){ $('title').textContent='涓€鍙ヨ瘽涓€鍙ヨ瘽锛屾妸涓氬姟璇存竻妤?; $('sub').textContent='褰撳墠娑堟伅琛ュ厖鍓嶆枃锛屽厛褰㈡垚鑽夌锛涙寮忕珛椤瑰墠灞曠ず瀹屾暣纭銆傚彲鐩存帴鍦ㄤ笅鏂硅緭鍏ヤ綋楠屻€?; st.log=[['sys','璇曠潃杈撳叆锛氬鎴稟鎯冲仛澶栬妫€娴嬶紝涓嬩釜鏈堜氦浠?]]; return refresh(); }
+  $('title').textContent=s.title; $('sub').textContent=s.sub;
+  st.log = s.msgs.map(m=>m[0]==='sys'?['sys',m[1]]:[m[0],m[1]]);
+  // 鐢卞璇濋噸寤鸿崏绋跨姸鎬?
+  for(const m of s.msgs){ if(m[0]==='鎴?){ const merged=mergeSlots(st.draft||emptyDraft(),{...ruleSlots(m[1]),owners:ruleOwners(m[1])}); st.draft=merged; } }
+  refresh();
+}
+$('scene').onchange=e=>loadScene(e.target.value);
+$('send').onclick=()=>{ const v=$('inp').value.trim(); if(!v)return; $('inp').value=''; if(current!=='live'){loadScene('live');} handle(v); };
+$('inp').addEventListener('keydown',e=>{ if(e.key==='Enter')$('send').click(); });
+
+loadScene('live');
+// 鑷姩婕旂ず閽╁瓙锛?demo=1 鏃跺洖鏀句竴杞杞敹闆嗭紙渚涙埅鍥?鑷锛?
+if (/[?&]demo=1/.test(location.search)) {
+  ['瀹㈡埛A鎯冲仛澶栬妫€娴嬶紝涓嬩釜鏈堜氦浠?,'浜岃溅闂达紝鏌ュ垝浼ゅ拰缂轰欢','宸ヤ笟瑙嗚锛岃€佸鎴疯浆浠嬬粛锛?1鏈?0鏃ュ墠瀹屾垚鐜板満娴嬭瘯','涓氬姟鎴戯紝鎶€鏈柟妗堝伐绋嬪笀绀轰緥锛屽晢鍔″晢鍔′笓鍛樼ず渚嬶紝璐㈠姟璐㈠姟涓撳憳绀轰緥'].forEach(x=>handle(x));
+}
+</script>
+</body>
+</html>
+

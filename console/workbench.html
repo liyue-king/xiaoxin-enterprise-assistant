@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>示例智能 · 个人工作台</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Microsoft YaHei","PingFang SC",sans-serif;background:#eef3f6;color:#1b3a4b;font-size:14px}
+  .top{height:44px;background:#0f3446;color:#cfe0e8;display:flex;align-items:center;gap:16px;padding:0 20px;font-size:12px}
+  .top b{color:#fff;font-size:13px}
+  .top select{background:#27576b;color:#fff;border:0;border-radius:6px;padding:5px 10px;font:inherit}
+  .top .sp{margin-left:auto}
+  .layout{display:flex;min-height:calc(100vh - 44px)}
+  .side{width:210px;background:#0f2f3f;color:#a9c4d1;padding:18px 0;flex:0 0 210px}
+  .brand{padding:0 20px 18px;border-bottom:1px solid #1d475a;margin-bottom:10px}
+  .brand h1{color:#fff;font-size:17px;margin:0;letter-spacing:1px}
+  .brand p{margin:4px 0 0;font-size:11px;color:#7fa3b3;letter-spacing:2px}
+  .nav{list-style:none;padding:0;margin:8px 0}
+  .nav li{padding:10px 20px;cursor:pointer;font-size:13.5px;border-left:3px solid transparent}
+  .nav li:hover{background:#14384a;color:#fff}
+  .nav li.active{background:#163e52;color:#fff;border-left-color:#16b3b8;font-weight:700}
+  .side .foot{position:sticky;bottom:10px;padding:12px 20px;font-size:11px;color:#7fa3b3;line-height:1.7}
+  .main{flex:1;padding:22px 26px;overflow:auto}
+  .crumb{font-size:12px;color:#7c97a5;margin-bottom:6px}
+  .h1{font-size:23px;margin:2px 0 4px}
+  .sub{color:#708b9a;font-size:13px;margin:0 0 16px}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+  .kpi{background:#fff;border:1px solid #dbe7ed;border-radius:12px;padding:15px 17px;cursor:pointer;transition:.15s;box-shadow:0 6px 16px #1c43530a}
+  .kpi:hover{transform:translateY(-2px);box-shadow:0 10px 22px #1c43531f;border-color:#bcdbe2}
+  .kpi .n{font-size:26px;font-weight:700;color:#0d6d86}
+  .kpi .l{font-size:12.5px;color:#6a8695;margin-top:3px}
+  .kpi .h{font-size:11px;color:#9ab0bc;margin-top:2px}
+  .grid2{display:grid;grid-template-columns:1.55fr 1fr;gap:16px;align-items:start}
+  .card{background:#fff;border:1px solid #dbe7ed;border-radius:12px;margin-bottom:16px;overflow:hidden;box-shadow:0 6px 16px #1c43530a}
+  .card h3{font-size:15px;margin:0;padding:14px 18px;border-bottom:1px solid #e7eff2;display:flex;align-items:center}
+  .card h3 .r{margin-left:auto;font-size:12px;color:#8aa4b2;font-weight:400}
+  .card .body{padding:6px 18px 14px}
+  .row{display:flex;gap:12px;padding:13px 0;border-bottom:1px solid #eef4f6;cursor:pointer;align-items:flex-start}
+  .row:last-child{border-bottom:0}
+  .row:hover{background:#f6fbfc}
+  .row .k{flex:1;min-width:0}
+  .row .k b{font-size:13.5px}
+  .row .k .meta{color:#7d97a4;font-size:12px;margin-top:4px;line-height:1.6}
+  .tag{display:inline-block;font-size:11px;padding:1px 8px;border-radius:10px;margin-left:6px}
+  .t-warn{background:#fff3e0;color:#b26a00}
+  .t-ok{background:#e4f5ef;color:#0f8a67}
+  .t-info{background:#e6f1fb;color:#1f6fb2}
+  .t-danger{background:#fdeaea;color:#c0392b}
+  .tagcell{width:120px;text-align:right;color:#7d97a4;font-size:12px}
+  .grp{color:#8aa4b2;font-size:11px;padding:10px 0 2px;letter-spacing:1px}
+  .ai{background:#eff8f7;border-color:#cfe9e6}
+  .ai h3{color:#0f7d80}
+  .ai .body{padding-top:12px}
+  .ai .block{background:#fff;border:1px solid #dcefeD;border-radius:9px;padding:11px 12px;margin-bottom:10px;font-size:12.5px;color:#42606f;line-height:1.8}
+  .ai .q{background:#fff;border:1px solid #d7e6ea;border-radius:8px;padding:9px 12px;margin:7px 0;color:#416b7b;cursor:pointer;font-size:12.5px}
+  .ai .q:hover{background:#f2fbfa}
+  .btn{background:#0d8990;color:#fff;border:0;border-radius:8px;padding:10px;width:100%;cursor:pointer;font:inherit;margin-top:6px}
+  .table{width:100%;border-collapse:collapse;font-size:12.5px}
+  .table th{color:#8aa4b2;font-weight:400;text-align:left;padding:8px 6px;border-bottom:1px solid #e7eff2}
+  .table td{padding:11px 6px;border-bottom:1px solid #eef4f6;cursor:pointer}
+  .table tr:hover td{background:#f6fbfc}
+  .detail{position:fixed;inset:0;background:#0f2f3f66;display:none;align-items:center;justify-content:center;z-index:20}
+  .detail.on{display:flex}
+  .sheet{background:#fff;border-radius:14px;width:min(760px,92vw);max-height:86vh;overflow:auto;padding:24px 26px}
+  .sheet h2{margin:0 0 4px;font-size:20px}
+  .sheet .x{float:right;cursor:pointer;color:#8aa4b2;font-size:20px;border:0;background:none}
+  .kv{display:grid;grid-template-columns:120px 1fr;gap:8px 14px;margin:14px 0;font-size:13px}
+  .kv .kk{color:#7d97a4}
+  .pill{display:inline-block;background:#eef4f6;border-radius:6px;padding:2px 8px;font-size:12px;margin:2px 4px 2px 0}
+  .note{font-size:11px;color:#9ab0bc;margin-top:10px}
+  .empty{color:#8aa4b2;padding:18px 4px}
+</style>
+</head>
+<body>
+<div class="top">
+  <b>方案演示 · 个人工作台</b>
+  <span>切换岗位：</span>
+  <select id="role"></select>
+  <span class="sp">业务为演示数据 · 人员目录读取服务</span>
+</div>
+<div class="layout">
+  <aside class="side">
+    <div class="brand"><h1>示例智能</h1><p>PROJECT WORKSPACE</p></div>
+    <ul class="nav" id="nav"></ul>
+    <div class="foot" id="rolefoot">岗位工作空间</div>
+  </aside>
+  <main class="main" id="main"></main>
+</div>
+<div class="detail" id="detail"><div class="sheet" id="sheet"></div></div>
+
+<script>
+/* ============ 演示数据（各岗位共享一套事实，按岗位裁剪展示） ============ */
+const F = {
+  projects: [
+    { id:'XM-DEMO-001', name:'客户A · 视觉检测', type:'工业视觉', stage:'方案编制', owner:'方案工程师示例', biz:'管理员甲', commerce:'商务专员示例', finance:'财务专员示例', deliver:'2026-12-15', progress:'10:20 现场资料待补', risk:'缺现场节拍', riskLv:'danger', draft:false, six:4 },
+    { id:'XM-DEMO-002', name:'客户B · AGV集成', type:'AGV集成', stage:'交付中', owner:'研发工程师示例', biz:'管理员甲', commerce:'商务专员示例', finance:'财务专员示例', deliver:'2026-11-20', progress:'09:40 提交延期申请', risk:'待你审批', riskLv:'warn', six:6 },
+    { id:'XM-DEMO-003', name:'客户C · 可视化平台', type:'可视化平台', stage:'商务审核', owner:'商务专员示例', biz:'管理员甲', commerce:'商务专员示例', finance:'财务专员示例', deliver:'2026-12-01', progress:'09:10 方案V2已提交', risk:'正常流转', riskLv:'ok', six:6 },
+    { id:'XM-DEMO-004', name:'客户D · SOP识别', type:'SOP视觉AI识别', stage:'初步对接', owner:'方案工程师示例', biz:'外部合伙人', commerce:'商务专员示例', finance:'财务专员示例', deliver:'2026-12-20', progress:'待补充场景样本', risk:'初步对接', riskLv:'info', six:6 },
+  ],
+  drafts: [
+    { id:'DRAFT-DEMO-01', name:'客户A 视觉检测', customer:'客户A（已确认）', type:'工业视觉', workshop:'二号车间', req:'外观缺陷检测，待补缺陷类型与验收目标', source:'', deliver:'', missing:['来源','交付目标与日期'], six:4 },
+  ],
+  opportunities: [
+    { id:'OPP-1', name:'白云汽配 · AGV物料配送', stage:'方案阶段', amount:'120万', owner:'外部合伙人' },
+    { id:'OPP-2', name:'明辉家电 · 可视化看板', stage:'线索', amount:'28万', owner:'外部合伙人' },
+    { id:'OPP-3', name:'恒精密 · 冲压缺陷检测', stage:'初步对接', amount:'45万', owner:'管理员甲' },
+  ],
+  tasks: [
+    { id:'T-1', title:'编制技术方案：客户A二车间检测', project:'客户A · 视觉检测', owner:'方案工程师示例', due:'2026-11-05', status:'处理中' },
+    { id:'T-2', title:'AGV载重测试：客户B总装车间', project:'客户B · AGV集成', owner:'研发工程师示例', due:'2026-11-03', status:'逾期', overdue:true },
+    { id:'T-3', title:'商务审核：客户C方案V2', project:'客户C · 可视化平台', owner:'商务专员示例', due:'2026-11-04', status:'待审核' },
+  ],
+  decisions: [
+    { id:'D-1', title:'客户B | 交付日期调整', detail:'原截止 11月04日 → 申请 11月06日 · 原因：等待现场条件', due:'待审批' },
+    { id:'D-2', title:'客户A | 需求范围变化', detail:'新增一个检测工位 · 待方案与商务补充影响评估', due:'待决策' },
+    { id:'D-3', title:'知识入库审批', detail:'3 份资料待审（技术资料2 / 案例1）', due:'待审批' },
+  ],
+  handoffs: [
+    { at:'09:10', who:'方案工程师示例', what:'提交方案 V2 → 商务专员示例收到审核任务' },
+    { at:'09:35', who:'业务', what:'补齐客户D需求 → 资料已确认' },
+    { at:'10:20', who:'客户A', what:'提出信息请求 → 等待业务补现场节拍' },
+  ],
+};
+
+/* 各岗位视图配置：标题、副标题、KPI(可点跳转)、左导航、主区块 */
+const ROLES = {
+  admin:   { name:'企业负责人', dept:'管理层', who:'管理员甲', tone:'经营与协作总览', sub:'今天你需要决策 3 件事，其余交接给项目负责人推进。',
+    kpis:[['在办项目','projects','当前演示项目'],['待我决策','decisions','延期1·变更1·知识1'],['存在阻塞','blocked','需跨岗位协调'],['今日完成交接','handoffs','已记录操作依据']],
+    nav:['工作总览','项目全景','待我决策','人员与权限','规则与审计','知识入库'] },
+  partner: { name:'高级合伙人', dept:'外部合伙人', who:'外部合伙人', tone:'商机与业务推进', sub:'关注商机、跨项目推进与客户跟进。',
+    kpis:[['关注商机','opportunities','授权范围内'],['在办项目','projects','授权范围'],['待我决策','decisions','授权内决策'],['待跟进','opportunities','今日待跟进']],
+    nav:['工作总览','商机管理','项目全景','待我决策','跟进记录'] },
+  sales:   { name:'业务专员', dept:'业务部', who:'外部合伙人(兼)', tone:'需求收集与业务跟进', sub:'先把客户要什么说清楚，再让方案负责人接住。',
+    kpis:[['待补需求','drafts','未生成正式编号'],['今天需跟进','opportunities','已确认跟进计划'],['进行中项目','projects','本人负责范围'],['待我确认','decisions','AI整理草稿']],
+    nav:['我的待办','商机管理','需求草稿','我的项目','跟进记录','AI需求整理'] },
+  solution:{ name:'方案工程师', dept:'智能部', who:'方案工程师示例', tone:'方案编制与提交', sub:'继续昨天的方案，按需求检查缺项。',
+    kpis:[['待接单','tasks','方案任务'],['编制中','tasks','本人方案'],['退回修改','tasks','需修订'],['已提交','tasks','待商务审核']],
+    nav:['我的方案','需求基线','方案编辑','造价估算','已提交/退回'] },
+  rd:      { name:'研发工程师', dept:'智能部', who:'研发工程师示例', tone:'研发任务与交付', sub:'只处理本人技术任务，商务金额不可见。',
+    kpis:[['待办任务','tasks','处理中'],['阻塞','tasks','待协调'],['待验收','tasks','提交证据'],['逾期','tasks','⚠️']],
+    nav:['我的任务','技术资料','测试记录','进展/日报'] },
+  commerce:{ name:'商务专员', dept:'商务部', who:'商务专员示例', tone:'方案审核与商务', sub:'审核指定版本，通过或退回需明确结论。',
+    kpis:[['待审核','tasks','方案估算版本'],['待审核项目','projects','REVIEW 阶段'],['退回待重提','tasks',''],['今日提交','handoffs','']],
+    nav:['待审核队列','退回记录','报价/合同','财务交接'] },
+  finance: { name:'财务经理', dept:'财务部', who:'财务专员示例', tone:'合同与财务协作', sub:'核对合同与开票要素，不看技术全文。',
+    kpis:[['合同核对','projects',''],['待开票','projects',''],['待收款','projects',''],['资料缺项','projects','']],
+    nav:['合同核对','待开票','待收款','资料缺项'] },
+};
+
+let role = 'admin', view = '工作总览', orgRoles = [];
+
+const $ = s => document.querySelector(s);
+function esc(x){ return String(x).replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])); }
+
+/* 初始化岗位下拉 */
+const roleSel = $('#role');
+Object.entries(ROLES).forEach(([k,v]) => { const o=document.createElement('option'); o.value=k; o.textContent=`${v.name} · ${v.who}`; roleSel.appendChild(o); });
+roleSel.onchange = () => { role = roleSel.value; view = '工作总览'; render(); };
+
+/* KPI 数值 */
+function kpiValue(kind, R){
+  switch(kind){
+    case 'projects': return R.name==='研发工程师' ? 2 : (role==='rd'?2:4);
+    case 'opportunities': return role==='sales'?3:3;
+    case 'tasks': return 3;
+    case 'decisions': return role==='admin'?3:(role==='sales'?1:1);
+    case 'drafts': return 1;
+    case 'blocked': return 1;
+    case 'handoffs': return F.handoffs.length;
+    default: return 0;
+  }
+}
+
+function render(){
+  const R = ROLES[role];
+  // 顶部
+  $('#rolefoot').innerHTML = `${R.name}工作空间<br>演示环境·真实写入0`;
+  // 左导航
+  $('#nav').innerHTML = R.nav.map((n,i)=>`<li data-v="${n}" class="${n===view?'active':''}">${n}</li>`).join('');
+  document.querySelectorAll('#nav li').forEach(li=>li.onclick=()=>{ view=li.dataset.v; render(); });
+
+  // 面包屑 + 标题
+  const crumb = `个人工作台 / ${view}`;
+  // 主区：工作总览用完整布局，其它=以卡片列表聚焦某类
+  if (view === '工作总览' || !R.nav.includes(view)) {
+    $('#main').innerHTML = overviewHTML(R, crumb);
+    bindOverview();
+  } else {
+    $('#main').innerHTML = focusedHTML(R, view, crumb);
+    bindFocused();
+  }
+}
+
+/* ============ 工作总览 ============ */
+function overviewHTML(R, crumb){
+  const kpis = R.kpis.map(([label,kind,hint]) => `
+    <div class="kpi" data-jump="${kind}">
+      <div class="n">${kpiValue(kind,R)}</div>
+      <div class="l">${label}</div>
+      <div class="h">${hint||''}</div>
+    </div>`).join('');
+  return `
+  <div class="crumb">${crumb}</div>
+  <div class="h1">${R.tone}</div>
+  <p class="sub">${R.sub}</p>
+  <div class="kpis">${kpis}</div>
+  <div class="grid2">
+    <div>
+      ${decisionsCard()}
+      ${projectsCard()}
+      ${handoffsCard()}
+    </div>
+    <div>${aiPanel(R)}</div>
+  </div>
+  <div class="note">界面设计原型 · 项目/金额/日期/统计均为演示数据 · 数据截至 10:30</div>`;
+}
+
+function decisionsCard(){
+  if(!F.decisions.length) return '';
+  const rows = F.decisions.map(d=>`
+    <div class="row" data-act="decision" data-id="${d.id}">
+      <div class="k"><b>${esc(d.title)}</b><div class="meta">${esc(d.detail)}</div></div>
+      <div class="tagcell"><span class="tag t-warn">${d.due}</span></div>
+    </div>`).join('');
+  return `<div class="card"><h3>待我决策<span class="r">${F.decisions.length} 项 · 点击查看依据并审批</span></h3><div class="body">${rows}</div></div>`;
+}
+function projectsCard(){
+  const rows = F.projects.map(p=>`
+    <div class="row" data-act="project" data-id="${p.id}">
+      <div class="k"><b>${esc(p.name)}</b><span class="tag t-info">${p.stage}</span>
+        <div class="meta">${p.id} · 负责人 ${p.owner} · 交付 ${p.deliver}<br>${esc(p.progress)}</div></div>
+      <div class="tagcell"><span class="tag t-${p.riskLv}">${esc(p.risk)}</span></div>
+    </div>`).join('');
+  return `<div class="card"><h3>重点项目进展<span class="r">按负责人·阶段·风险筛选 · 点击进项目</span></h3><div class="body">${rows}</div></div>`;
+}
+function handoffsCard(){
+  const rows = F.handoffs.map(h=>`<div class="row" data-act="handoff"><div class="k"><b>${h.at} · ${esc(h.who)}</b><div class="meta">${esc(h.what)}</div></div></div>`).join('');
+  return `<div class="card"><h3>跨岗位交接记录<span class="r">只展示已记录事实</span></h3><div class="body">${rows}</div></div>`;
+}
+function aiPanel(R){
+  return `
+  <div class="card ai"><h3>✦ 小新 · ${R.name}助理</h3><div class="body">
+    <div class="note" style="margin:0 0 8px">围绕当前工作，按权限提供有依据的协助</div>
+    <div class="block"><b>今日优先处理</b><br>客户A现场资料尚未补齐，方案负责人已提出信息请求；客户B有一项延期申请，等待你的决定。</div>
+    <div class="note">AI建议·待人工核对</div>
+    <div class="block" style="background:#f4fafc"><b>依据与来源</b><br>↳ 进展记录 PR-DEMO-018 · 10:20<br>↳ 延期申请 EX-DEMO-004 · 09:40</div>
+    <div class="note" style="margin:10px 0 4px">你可以继续问</div>
+    <div class="q" data-act="ask">生成今日项目简报 →</div>
+    <div class="q" data-act="ask">哪些事项需要我决定？ →</div>
+    <div class="q" data-act="ask">查看项目卡点依据 →</div>
+    <button class="btn" data-act="ask">生成管理简报</button>
+  </div></div>`;
+}
+
+/* ============ 聚焦视图（某类卡片列表） ============ */
+function focusedHTML(R, v, crumb){
+  let body = '';
+  const map = {
+    '待我决策':()=>decisionsCard(),
+    '项目全景':()=>projectsCard(), '我的项目':()=>projectsCard(),
+    '商机管理':()=>oppsCard(), '需求草稿':()=>draftsCard(), '我的待办':()=>tasksCard(), '我的任务':()=>tasksCard(),
+    '我的方案':()=>tasksCard(), '待审核队列':()=>tasksCard(),
+    '合同核对':()=>projectsCard(), '待开票':()=>projectsCard(), '待收款':()=>projectsCard(),
+    '人员与权限':()=>peopleCard(), '规则与审计':()=>rulesCard(), '知识入库':()=>decisionsCard(),
+  };
+  body = (map[v] || decisionsCard)();
+  return `<div class="crumb">${crumb}</div><div class="h1">${v}</div><p class="sub">${R.sub}</p>
+    <div class="grid2"><div>${body}</div><div>${aiPanel(R)}</div></div>
+    <div class="note">界面设计原型 · 演示数据</div>`;
+}
+function oppsCard(){
+  const rows = F.opportunities.map(o=>`
+    <div class="row" data-act="opp" data-id="${o.id}">
+      <div class="k"><b>${esc(o.name)}</b><span class="tag t-info">${o.stage}</span>
+        <div class="meta">负责人 ${o.owner} · 预估 ${role==='rep'?'':(role==='solution'||role==='rd')?'已屏蔽':o.amount}</div></div>
+      <div class="tagcell">→ 查看/跟进</div>
+    </div>`).join('');
+  return `<div class="card"><h3>商机列表<span class="r">金额按岗位权限显示</span></h3><div class="body">${rows}</div></div>`;
+}
+function draftsCard(){
+  const d = F.drafts[0];
+  const rows = F.drafts.map(x=>`
+    <div class="row" data-act="draft" data-id="${x.id}">
+      <div class="k"><b>${esc(x.name)}</b><span class="tag t-warn">草稿·未正式立项</span>
+        <div class="meta">六项完成 ${x.six}/6 · 缺：${x.missing.join('、')}</div></div>
+      <div class="tagcell">→ 继续补资料</div>
+    </div>`).join('');
+  return `<div class="card"><h3>当前需求草稿<span class="r">缺项不生成编号</span></h3><div class="body">${rows}</div></div>`;
+}
+function tasksCard(){
+  const rows = F.tasks.map(t=>`
+    <div class="row" data-act="task" data-id="${t.id}">
+      <div class="k"><b>${esc(t.title)}</b><span class="tag ${t.overdue?'t-danger':'t-info'}">${t.status}</span>
+        <div class="meta">${esc(t.project)} · 负责人 ${t.owner} · 截止 ${t.due}</div></div>
+      <div class="tagcell">→ 办理</div>
+    </div>`).join('');
+  return `<div class="card"><h3>任务列表<span class="r">只看本人范围</span></h3><div class="body">${rows}</div></div>`;
+}
+function peopleCard(){
+  const roles = orgRoles.map((r) => [r.role, r.people, r.scope]);
+  return `<div class="card"><h3>人员与权限<span class="r">权限按岗位隔离</span></h3><div class="body">
+    <table class="table"><tr><th>岗位</th><th>人员</th><th>权限要点</th></tr>
+    ${roles.length ? roles.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('') : '<tr><td colspan="3" class="empty">组织目录暂不可用</td></tr>'}</table></div></div>`;
+}
+function rulesCard(){
+  return `<div class="card"><h3>规则与审计<span class="r">发布留痕</span></h3><div class="body">
+    <div class="row" data-act="rule"><div class="k"><b>规则版本 v12</b><div class="meta">生效中 · 3 条固化规则 · 由管理员发布</div></div><div class="tagcell"><span class="tag t-ok">已发布</span></div></div>
+    <div class="row" data-act="rule"><div class="k"><b>待审规则建议 2 条</b><div class="meta">来自研发工程师示例、商务专员示例 · 等待管理员审核</div></div><div class="tagcell"><span class="tag t-warn">待审</span></div></div>
+  </div></div>`;
+}
+
+/* ============ 交互绑定 ============ */
+function bindOverview(){ bindCommon(); }
+function bindFocused(){ bindCommon(); }
+function bindCommon(){
+  document.querySelectorAll('.kpi[data-jump]').forEach(k=>k.onclick=()=>{
+    const kind=k.dataset.jump;
+    if(kind==='decisions'){ view='待我决策'; render(); }
+    else if(kind==='projects'||kind==='blocked'){ openDetail('projects'); }
+    else if(kind==='opportunities'){ openDetail('opps'); }
+    else if(kind==='tasks'){ openDetail('tasks'); }
+    else if(kind==='drafts'){ openDetail('draft'); }
+    else if(kind==='handoffs'){ openDetail('handoffs'); }
+  });
+  document.querySelectorAll('[data-act]').forEach(el=>{
+    const act=el.dataset.act, id=el.dataset.id;
+    el.onclick=()=>{
+      if(act==='project') openDetail('project', id);
+      else if(act==='decision') openDetail('decision', id);
+      else if(act==='task') openDetail('task', id);
+      else if(act==='opp') openDetail('opp', id);
+      else if(act==='draft') openDetail('draft', id);
+      else if(act==='handoff') openDetail('handoff');
+      else if(act==='rule') openDetail('rule');
+      else if(act==='ask') openDetail('ask');
+    };
+  });
+}
+function closeDetail(){ $('#detail').classList.remove('on'); }
+$('#detail').onclick = e => { if(e.target.id==='detail') closeDetail(); };
+
+async function loadOrganizationDirectory(){
+  try {
+    const response = await fetch('/api/org', { credentials: 'same-origin', headers: { Accept: 'application/json' } });
+    if (!response.ok) throw new Error(String(response.status));
+    const payload = await response.json();
+    orgRoles = Array.isArray(payload.roles) ? payload.roles : [];
+    if (view === '人员与权限') render();
+  } catch {
+    orgRoles = [];
+  }
+}
+
+/* ============ 详情抽屉（点击卡片跳转） ============ */
+function openDetail(kind, id){
+  let h = '';
+  const X = '<button class="x" onclick="closeDetail()">✕</button>';
+  if(kind==='projects'){ h = `<h2>项目全景（${F.projects.length}）</h2><div class="note">按权限展示在办项目</div>` + F.projects.map(p=>`<div class="row" data-act="project" data-id="${p.id}"><div class="k"><b>${p.name}</b><div class="meta">${p.id} · ${p.stage} · ${p.owner}</div></div></div>`).join(''); }
+  else if(kind==='project'){ const p=F.projects.find(x=>x.id===id); h=`<h2>${esc(p.name)}</h2><span class="tag t-info">${p.stage}</span>
+    <div class="kv"><div class="kk">项目编号</div><div>${p.id}</div>
+      <div class="kk">业务类型</div><div>${p.type}</div>
+      <div class="kk">四负责人</div><div>业务 ${p.biz}｜技术 ${p.owner}｜商务 ${p.commerce}｜财务 ${p.finance}</div>
+      <div class="kk">计划交付</div><div>${p.deliver}</div>
+      <div class="kk">最近进展</div><div>${esc(p.progress)}</div>
+      <div class="kk">风险/下一步</div><div><span class="tag t-${p.riskLv}">${esc(p.risk)}</span></div>
+      <div class="kk">六项完成</div><div>${p.six}/6</div></div>
+    <div class="note">可在此办理：查看需求基线、提交/审核、查看交接包（本原型不写真实数据）</div>`; }
+  else if(kind==='decision'){ const d=F.decisions.find(x=>x.id===id); h=`<h2>${esc(d.title)}</h2><span class="tag t-warn">${d.due}</span>
+    <div class="kv"><div class="kk">事项说明</div><div>${esc(d.detail)}</div><div class="kk">依据</div><div>进展记录 PR-DEMO-018 · 延期申请 EX-DEMO-004</div><div class="kk">影响</div><div>涉及交付日期与下游任务，需授权人确认</div></div>
+    <div class="note">审批需核对版本后执行；本原型不产生真实审批</div>`; }
+  else if(kind==='task'){ const t=F.tasks.find(x=>x.id===id); h=`<h2>${esc(t.title)}</h2><span class="tag ${t.overdue?'t-danger':'t-info'}">${t.status}</span>
+    <div class="kv"><div class="kk">所属项目</div><div>${esc(t.project)}</div><div class="kk">负责人</div><div>${t.owner}</div><div class="kk">截止</div><div>${t.due}</div></div>
+    <div class="note">可在此接单/提交进展/申请延期（本原型不写真实数据）</div>`; }
+  else if(kind==='tasks'){ h=`<h2>我的任务（${F.tasks.length}）</h2>` + F.tasks.map(t=>`<div class="row" data-act="task" data-id="${t.id}"><div class="k"><b>${t.title}</b><div class="meta">${t.status} · 截止 ${t.due}</div></div></div>`).join(''); }
+  else if(kind==='opp'){ const o=F.opportunities.find(x=>x.id===id); const show=(role==='solution'||role==='rd')?'已按权限屏蔽':o.amount; h=`<h2>${esc(o.name)}</h2><span class="tag t-info">${o.stage}</span><div class="kv"><div class="kk">预估金额</div><div>${show}</div><div class="kk">负责人</div><div>${o.owner}</div></div><div class="note">可记录跟进/改阶段（本原型不写真实数据）</div>`; }
+  else if(kind==='opps'){ h=`<h2>商机列表（${F.opportunities.length}）</h2>` + F.opportunities.map(o=>`<div class="row" data-act="opp" data-id="${o.id}"><div class="k"><b>${o.name}</b><div class="meta">${o.stage}</div></div></div>`).join(''); }
+  else if(kind==='draft'){ const d=F.drafts[0]; h=`<h2>${esc(d.name)} · 需求草稿</h2><span class="tag t-warn">草稿·未正式立项</span>
+    <div class="kv"><div class="kk">客户</div><div>${d.customer}</div><div class="kk">业务类型</div><div>${d.type}</div><div class="kk">车间/区域</div><div>${d.workshop}</div><div class="kk">需求简述</div><div>${d.req}</div><div class="kk">待补</div><div>${d.missing.join('、')}</div><div class="kk">完成度</div><div>${d.six}/6</div></div>
+    <div class="note">缺项不生成编号；补全后展示确认快照再立项</div>`; }
+  else if(kind==='handoffs'){ h=`<h2>跨岗位交接记录</h2>` + F.handoffs.map(x=>`<div class="row"><div class="k"><b>${x.at} · ${x.who}</b><div class="meta">${x.what}</div></div></div>`).join(''); }
+  else if(kind==='rule'){ h=`<h2>规则版本与审计</h2><div class="kv"><div class="kk">当前生效</div><div>规则版本 v12（3 条固化规则）</div><div class="kk">待审建议</div><div>2 条</div><div class="kk">审计</div><div>发布留痕：操作者/时间/前后版本</div></div>`; }
+  else if(kind==='ask'){ h=`<h2>小新 · 助理响应</h2><div class="block" style="background:#f4fafc;border-radius:9px;padding:12px;color:#42606f">已生成今日项目简报（演示）：<br>· 客户A 现场节拍待补，方案负责人已请求资料<br>· 客户B 延期申请待你审批<br>· 客户C 方案V2 待商务审核<br><br><span style="color:#9ab0bc">来源：进展/延期/审核记录（本原型为演示，不调用真实数据）</span></div>`; }
+  $('#sheet').innerHTML = X + h;
+  $('#detail').classList.add('on');
+  // 抽屉内进一步点击也能下钻
+  $('#sheet').querySelectorAll('[data-act]').forEach(el=>{
+    el.onclick=()=>openDetail(el.dataset.act==='project'?'project':el.dataset.act, el.dataset.id);
+  });
+}
+
+render();
+loadOrganizationDirectory();
+</script>
+</body>
+</html>

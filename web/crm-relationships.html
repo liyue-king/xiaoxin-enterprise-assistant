@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>关系维护 · 记录走访</title>
+<style>
+  :root{--bg:#f5f6f8;--card:#fff;--line:#e3e6eb;--txt:#1f2430;--sub:#5b6472;--pri:#2f6bff;--ok:#1f9d55;--warn:#b45309;--err:#d64545;}
+  *{box-sizing:border-box}
+  body{margin:0;font:15px/1.6 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--txt)}
+  .wrap{max-width:920px;margin:0 auto;padding:18px}
+  h1{font-size:20px;margin:6px 0 4px}
+  .sub{color:var(--sub);font-size:13px;margin-bottom:14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+  label{display:block;font-size:13px;color:var(--sub);margin:10px 0 4px}
+  input,select,textarea{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:9px;font:inherit;background:#fff}
+  textarea{min-height:74px;resize:vertical}
+  .row{display:flex;gap:12px;flex-wrap:wrap}
+  .row>div{flex:1;min-width:180px}
+  button{cursor:pointer;border:0;border-radius:9px;padding:10px 16px;font:inherit}
+  .btn{background:var(--pri);color:#fff}
+  .btn:disabled{opacity:.5;cursor:default}
+  .btn2{background:#eef1f6;color:#26303d}
+  .cand{border:1px solid var(--line);border-radius:9px;padding:9px 11px;margin:6px 0;cursor:pointer;display:flex;justify-content:space-between}
+  .cand.sel{border-color:var(--pri);background:#f2f6ff}
+  .tag{font-size:12px;padding:1px 8px;border-radius:999px;background:#eef1f6;color:#4a5566}
+  .hint{font-size:12px;color:var(--sub);margin-top:6px}
+  .msg{margin-top:10px;font-size:14px}
+  .ok{color:var(--ok)} .err{color:var(--err)} .warn{color:var(--warn)}
+  .tl{border-top:1px dashed var(--line);margin-top:8px;padding-top:8px}
+  .tlitem{padding:10px 0;border-bottom:1px solid var(--line)}
+  .tlitem .m{color:var(--sub);font-size:12px}
+  .pill{font-size:12px;color:#fff;background:#8a94a6;border-radius:999px;padding:1px 8px;margin-left:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>关系维护 · 记录走访</h1>
+  <div class="sub">只记录真实发生的走访/交流；<b>暂无需求也可保存，不会创建商机</b>。未知联系人可只写称呼，稍后补充。</div>
+
+  <div class="card" id="authcard" style="display:none">
+    <div class="msg warn">未登录。<a href="/api/devlogin?userid=wo-demo-user&to=/crm-relationships.html">点此登录</a></div>
+  </div>
+
+  <div class="card">
+    <label style="margin-top:0">1) 选择单位</label>
+    <div class="row">
+      <div style="flex:2"><input id="q" placeholder="输入单位名，如：示例客户B / 中国移动濠江分局"></div>
+      <div style="flex:0 0 auto;display:flex;align-items:flex-end"><button class="btn2" id="btnSearch">搜索</button></div>
+    </div>
+    <div id="cands"></div>
+    <div class="hint">同名会有多个候选，请点选正确的那一个（不会自动合并）。</div>
+    <div id="selInfo" class="hint"></div>
+  </div>
+
+  <div class="card">
+    <label style="margin-top:0">2) 走访信息</label>
+    <div class="row">
+      <div><label>类型</label>
+        <select id="itype"><option>拜访</option><option>电话</option><option>线上沟通</option><option>活动</option><option>介绍</option><option>其他</option></select>
+      </div>
+      <div><label>时间</label><input id="when" type="datetime-local"></div>
+      <div><label>需求状态</label>
+        <select id="need">
+          <option>未谈需求</option><option selected>暂无具体需求</option><option>有待核实迹象</option><option>已有具体议题</option>
+        </select>
+      </div>
+    </div>
+    <label>交流摘要</label>
+    <textarea id="summary" placeholder="例：初次接触，介绍公司业务，暂无具体需求"></textarea>
+    <div class="row">
+      <div><label>下一步（可空）</label><input id="nextAction" placeholder="例：下周再联系确认"></div>
+      <div><label>下次联系时间（可空）</label><input id="nextAt" type="datetime-local"></div>
+    </div>
+    <div class="row">
+      <div><label>参与人称呼（可空，未知可写“张经理”）</label><input id="pname" placeholder="张经理"></div>
+      <div><label>职务（可空）</label><input id="ptitle" placeholder="经理"></div>
+    </div>
+    <div style="margin-top:14px"><button class="btn" id="btnSubmit" disabled>确认记录走访</button></div>
+    <div id="msg" class="msg"></div>
+  </div>
+
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <b>关系时间线</b><button class="btn2" id="btnRefresh">刷新</button>
+    </div>
+    <div id="timeline" class="tl"><div class="hint">请先选择单位</div></div>
+  </div>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+let selected = null;
+
+async function api(path, opts){
+  const r = await fetch(path, Object.assign({headers:{'Content-Type':'application/json'}, credentials:'same-origin'}, opts));
+  const t = await r.text(); let d; try{d=JSON.parse(t)}catch{d=t}
+  if(!r.ok){ const e=new Error((d&&d.message)||('HTTP '+r.status)); e.status=r.status; e.body=d; throw e; }
+  return d;
+}
+function nowLocal(){ const n=new Date(); const off=n.getTimezoneOffset(); return new Date(n.getTime()-off*60000).toISOString().slice(0,16); }
+$('#when').value = nowLocal();
+
+async function init(){
+  try{ const s = await api('/api/session'); if(!s.loggedIn){ $('#authcard').style.display='block'; return; } }
+  catch(e){ $('#authcard').style.display='block'; return; }
+}
+init();
+
+async function search(){
+  const q = $('#q').value.trim();
+  $('#cands').innerHTML=''; selected=null; $('#btnSubmit').disabled=true; $('#selInfo').textContent='';
+  try{
+    const d = await api('/api/crm/companies?q='+encodeURIComponent(q));
+    const items = d.items||[];
+    if(!items.length){ $('#cands').innerHTML='<div class="hint err">未找到单位（该功能当前只做选择/记录走访，不在此新建单位）</div>'; return; }
+    items.forEach(c=>{
+      const el=document.createElement('div'); el.className='cand';
+      el.innerHTML='<span>'+c.name+'</span><span class="tag">选它</span>';
+      el.onclick=()=>{ document.querySelectorAll('.cand').forEach(x=>x.classList.remove('sel')); el.classList.add('sel'); selected=c; $('#btnSubmit').disabled=false; $('#selInfo').textContent='已选：'+c.name; loadTimeline(); };
+      $('#cands').appendChild(el);
+    });
+  }catch(e){ $('#cands').innerHTML='<div class="hint err">搜索失败：'+e.message+'</div>'; }
+}
+$('#btnSearch').onclick=search;
+$('#q').addEventListener('keydown',e=>{ if(e.key==='Enter') search(); });
+
+function isoOrNull(v){ return v ? new Date(v).toISOString() : null; }
+
+$('#btnSubmit').onclick=async()=>{
+  if(!selected){ return; }
+  const body={
+    companyId: selected.id,
+    interactionType: $('#itype').value,
+    occurredAt: isoOrNull($('#when').value) || new Date().toISOString(),
+    summary: $('#summary').value.trim(),
+    needStatus: $('#need').value,
+    nextAction: $('#nextAction').value.trim() || undefined,
+    nextContactAt: isoOrNull($('#nextAt').value) || undefined,
+    participants: ($('#pname').value.trim()||$('#ptitle').value.trim()) ? [{nameSnapshot:$('#pname').value.trim(), titleSnapshot:$('#ptitle').value.trim()}] : [],
+  };
+  if(!body.summary){ $('#msg').className='msg err'; $('#msg').textContent='请填写交流摘要'; return; }
+  $('#btnSubmit').disabled=true; $('#msg').className='msg'; $('#msg').textContent='提交中…';
+  try{
+    const d = await api('/api/crm/interactions', {method:'POST', body: JSON.stringify(body)});
+    if(d && d.ok){ $('#msg').className='msg ok'; $('#msg').textContent='已记录走访，未创建商机。'; $('#summary').value=''; $('#pname').value=''; $('#ptitle').value=''; $('#nextAction').value=''; $('#nextAt').value=''; loadTimeline(); }
+    else { $('#msg').className='msg err'; $('#msg').textContent='保存失败：'+(d&&d.message||'未知'); }
+  }catch(e){ $('#msg').className='msg err'; $('#msg').textContent='保存失败：'+e.message; }
+  finally{ $('#btnSubmit').disabled=!selected; }
+};
+
+async function loadTimeline(){
+  if(!selected){ return; }
+  $('#timeline').innerHTML='<div class="hint">加载中…</div>';
+  try{
+    const d = await api('/api/crm/interactions?companyId='+encodeURIComponent(selected.id));
+    const items = (d.items||[]);
+    if(!items.length){ $('#timeline').innerHTML='<div class="hint">暂无走访记录</div>'; return; }
+    $('#timeline').innerHTML = items.sort((a,b)=>String(b.occurredAt||'').localeCompare(String(a.occurredAt||''))).map(x=>{
+      const when = x.occurredAt ? String(x.occurredAt).replace('T',' ').slice(0,16) : '';
+      return '<div class="tlitem"><div>'+(x.summary||'')+'<span class="pill">'+(x.interactionType||'')+'</span></div>'
+        +'<div class="m">'+when+' · '+(x.needStatus||'')+(x.nextAction?' · 下一步：'+x.nextAction:'')+'</div></div>';
+    }).join('');
+  }catch(e){ $('#timeline').innerHTML='<div class="hint err">加载失败：'+e.message+'</div>'; }
+}
+$('#btnRefresh').onclick=loadTimeline;
+</script>
+</body>
+</html>
