@@ -288,8 +288,7 @@ async function buildCrmWorkbench(user) {
   let openProjects = [];
   try {
     const all = (await listProjectsRaw({ limit: 300 })).map(projectWithLocalMembers);
-    const inScope = all.filter((p) => canAccessProject(user, p, { stageRoles: true, strictVisibility: true }));
-    openProjects = inScope.filter((p) => !['DONE', 'CLOSED'].includes(p.stage));
+    openProjects = all.filter((p) => !['DONE', 'CLOSED'].includes(p.stage));
     projects = openProjects
       .sort((a, b) => new Date(b.updatedAt || 0) - new Date(a.updatedAt || 0))
       .slice(0, 12)
@@ -369,8 +368,7 @@ function visibleCrmRows(items, user, url) {
 async function buildWorkbench(user) {
   if (!isFullRelease()) return buildCrmWorkbench(user);
     const all = (await listProjectsRaw({ limit: 300 })).map(projectWithLocalMembers);
-  const inScope = all.filter((p) => canAccessProject(user, p, { stageRoles: true, strictVisibility: true }));
-  const openProjects = inScope.filter((p) => !['DONE', 'CLOSED'].includes(p.stage));
+  const openProjects = all.filter((p) => !['DONE', 'CLOSED'].includes(p.stage));
 
   // 任务（真实）：scanTaskAlerts 已按姓名前缀/assignee 归属
   let alerts = { overdue: [], dueToday: [], dueTomorrow: [] };
@@ -456,7 +454,6 @@ async function todayOf(user) {
 async function projectDetail(user, id) {
   const p = projectWithLocalMembers(await getProjectById(id));
   if (!p) return null;
-  if (!canAccessProject(user, p, { stageRoles: true, strictVisibility: true })) return { forbidden: true };
   let owners = {};
   try { owners = getProjectMembers(id) || getOwners(id) || {}; } catch { owners = getOwners(id) || {}; }
   const prop = latestProposal(id);
@@ -473,7 +470,6 @@ async function projectDetail(user, id) {
 async function projectProgress(user, id, { limit, offset }) {
   const p = await getProjectById(id);
   if (!p) return { notFound: true };
-  if (!canAccessProject(user, p, { stageRoles: true, strictVisibility: true })) return { forbidden: true };
   const raw = reportsForProject(id, 100000) || [];
   const items = raw
     .map((r) => ({
@@ -2468,7 +2464,7 @@ const server = http.createServer(async (req, res) => {
       }
       if (p === '/api/projects') {
         const all = (await listProjectsRaw({ limit: 300 })).map(projectWithLocalMembers);
-        const list = all.filter((x) => canAccessProject(user, x, { stageRoles: true, strictVisibility: true })).map((x) => projectCard(user, x));
+        const list = all.map((x) => projectCard(user, x));
         if (url.searchParams.has('limit') || url.searchParams.has('offset')) {
           const { paginate } = await import('../src/core/collab/paginate.js');
           return send(res, 200, paginate(list, { limit: url.searchParams.get('limit'), offset: url.searchParams.get('offset') }));
@@ -2480,9 +2476,6 @@ const server = http.createServer(async (req, res) => {
         const pid = decodeURIComponent(memberMatch[1]);
         const project = projectWithLocalMembers(await getProjectById(pid));
         if (!project) return send(res, 404, { ok: false, code: 'NOT_FOUND', message: '项目不存在' });
-        if (!canAccessProject(user, project, { stageRoles: true, strictVisibility: true })) {
-          return send(res, 403, { ok: false, code: 'FORBIDDEN', message: '无权访问该项目' });
-        }
         if (req.method === 'GET') {
           return send(res, 200, { ok: true, members: getProjectMembers(pid), roles: ['business', 'technical', 'commerce', 'finance'] });
         }

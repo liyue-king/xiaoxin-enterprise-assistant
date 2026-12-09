@@ -384,11 +384,11 @@ function releaseConfirmation(d, row, status) {
 export async function listProjectNumbers(user, { q = '' } = {}) {
   if (!user?.userid) return fail('FORBIDDEN', '请先登录');
   const remote = await remoteProjects();
-  // 项目编号是公共台账：所有登录用户都能看到编号；项目名称仍按项目可见范围裁剪。
+  // 项目编号台账对所有登录用户公开，编号和项目名称都展示。
   const items = remote
     .map(p => ({
       id: p.id,
-      name: canAccessProject(user, toProjectView(p)) ? p.name : '项目（仅编号可见）',
+      name: p.name,
       number: p.projectNumber || '待编号',
       businessType: (!p.businessType || p.businessType === 'OTHER') ? '其他' : p.businessType,
       source: '已有项目',
@@ -397,7 +397,7 @@ export async function listProjectNumbers(user, { q = '' } = {}) {
   for (const row of db().prepare('SELECT * FROM project_number_registrations ORDER BY created_at DESC').all()) {
     if (!used.has(row.number)) {
       const item = view(row);
-      if (!visibleLocal(user, row)) item.name = '项目（仅编号可见）';
+      item.name = row.name;
       items.push(item);
     }
   }
