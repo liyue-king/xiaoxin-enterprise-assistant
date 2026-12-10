@@ -874,7 +874,7 @@ function mobileWorkspaceTarget(req, target) {
 
 async function serveStatic(res, pathname) {
   let rel = decodeURIComponent(pathname);
-  if (rel === '/' || rel === '') rel = '/index.html';
+  if (rel === '/' || rel === '' || rel === '/index.html') rel = '/login.html';
   if (rel === '/workspace-v2' || rel === '/workspace-v2/') {
     rel = '/v2-build/packages/web/index.html';
   }
