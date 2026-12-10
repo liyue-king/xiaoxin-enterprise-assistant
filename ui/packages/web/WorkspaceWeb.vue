@@ -16,6 +16,7 @@ import ImportExportPanel from '../shared/components/ImportExportPanel.vue';
 import LeadWorkspacePanel from '../shared/components/LeadWorkspacePanel.vue';
 import NotificationCenterPanel from '../shared/components/NotificationCenterPanel.vue';
 import OpportunityDetail from '../shared/components/OpportunityDetail.vue';
+import ProjectBoardPanel from '../shared/components/ProjectBoardPanel.vue';
 import QuickCreatePanel from '../shared/components/QuickCreatePanel.vue';
 import StateBlock from '../shared/components/StateBlock.vue';
 import StatusPill from '../shared/components/StatusPill.vue';
@@ -206,6 +207,7 @@ const scope = ref('all');
 const customerFilter = ref('all');
 const contractFilter = ref('all');
 const projectFilter = ref('all');
+const projectView = ref('board');
 const numberQuery = ref('');
 const numberBusy = ref(false);
 const numberError = ref('');
@@ -555,7 +557,7 @@ const pageTitle = computed(() => ({
   pending: '确认中心',
   'follow-plans': '跟进计划',
   notifications: '通知与协作',
-  projects: '项目管理',
+  projects: '项目看板',
   numbers: '项目编号',
 }[page.value]));
 
@@ -569,7 +571,7 @@ const pageSubtitle = computed(() => ({
   pending: '核对服务端差异快照后确认、退回或撤回业务变更。',
   'follow-plans': '按今天、逾期和未来办理计划，并保留完成结果与改期历史。',
   notifications: '分开查看站内消息、外部送达状态和真实审批协作事项。',
-  projects: '查看现有项目、四负责人、交付节点与近期进展。',
+  projects: '按《项目清单》原表维护项目、识别内容与方案状态；所有登录员工都可以直接编辑。',
   numbers: '按类型、年份和顺序预检项目编号，确认后才占用序号。',
 }[page.value]));
 
@@ -2796,13 +2798,12 @@ start();
           </template>
 
           <template v-else-if="page === 'projects'">
-            <section class="content-panel list-panel project-list-panel">
-              <header class="scope-tabs">
-                <button type="button" :class="{ active: projectFilter === 'all' }" @click="projectFilter = 'all'">全部项目</button>
-                <button type="button" :class="{ active: projectFilter === 'mine' }" @click="projectFilter = 'mine'">我负责的</button>
-                <button type="button" :class="{ active: projectFilter === 'unassigned' }" @click="projectFilter = 'unassigned'">负责人待补齐</button>
-                <button type="button" :class="{ active: projectFilter === 'spare' }" @click="projectFilter = 'spare'">备品备件</button>
-              </header>
+            <header class="scope-tabs project-view-tabs">
+              <button type="button" :class="{ active: projectView === 'board' }" @click="projectView = 'board'">项目看板</button>
+              <button type="button" :class="{ active: projectView === 'delivery' }" @click="projectView = 'delivery'">交付项目</button>
+            </header>
+            <ProjectBoardPanel v-if="projectView === 'board'" />
+            <section v-else class="content-panel list-panel project-list-panel">
               <div class="list-toolbar">
                 <div class="toolbar-search">
                   <AppIcon name="search" :size="17" />
@@ -2822,7 +2823,7 @@ start();
               <StateBlock
                 v-else-if="filteredProjects.length === 0"
                 title="当前没有可见项目"
-                description="调整筛选范围，或由项目负责人补充项目成员。"
+                description="项目负责人补充成员后，交付项目会显示在这里。"
               />
               <div v-else class="project-workspace-grid">
                 <button

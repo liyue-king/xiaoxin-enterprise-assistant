@@ -1,9 +1,9 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Xiaoxin 涓€鍙锋満 路 瀵硅瘽寮忔帶鍒跺彴锛圴3 婕旂ず锛?/title>
+<title>Xiaoxin 一号机 · 对话式控制台（V3 演示）</title>
 <style>
   *{box-sizing:border-box}
   body{margin:0;background:#edf3f6;font-family:"Microsoft YaHei","PingFang SC",sans-serif;color:#17394d;font-size:14px}
@@ -47,79 +47,79 @@
 </head>
 <body>
 <div class="toolbar">
-  <b>涓€鍙锋満 路 瀵硅瘽寮忔帶鍒跺彴</b>
+  <b>一号机 · 对话式控制台</b>
   <select id="scene">
-    <option value="live">鈻?瀹炴椂瀵硅瘽锛堣嚜宸辫緭鍏ワ級</option>
-    <option value="dialogue">鈶?杈硅亰杈圭珛椤?/option>
-    <option value="memory">鈶?璺ㄥぉ缁亰</option>
-    <option value="handoff">鈶?鍥涜礋璐ｄ汉鎺ュ姏</option>
+    <option value="live">▶ 实时对话（自己输入）</option>
+    <option value="dialogue">① 边聊边立项</option>
+    <option value="memory">② 跨天续聊</option>
+    <option value="handoff">③ 四负责人接力</option>
   </select>
-  <span class="sp">绂荤嚎婕旂ず 路 瑙勫垯涓庡悗绔竴鑷?路 涓嶅啓鐪熷疄涓氬姟搴?/span>
+  <span class="sp">离线演示 · 规则与后端一致 · 不写真实业务库</span>
 </div>
 <div class="wrap">
-  <div class="eyebrow">XIAOXIN 路 CONVERSATIONAL CONSOLE / V3</div>
-  <h1 id="title">涓€鍙ヨ瘽涓€鍙ヨ瘽锛屾妸涓氬姟璇存竻妤?/h1>
-  <p class="sub" id="sub">褰撳墠娑堟伅琛ュ厖鍓嶆枃锛屽厛褰㈡垚鑽夌锛涙寮忕珛椤瑰墠灞曠ず瀹屾暣纭銆傚彲鐩存帴鍦ㄤ笅鏂硅緭鍏ヤ綋楠屻€?/p>
+  <div class="eyebrow">XIAOXIN · CONVERSATIONAL CONSOLE / V3</div>
+  <h1 id="title">一句话一句话，把业务说清楚</h1>
+  <p class="sub" id="sub">当前消息补充前文，先形成草稿；正式立项前展示完整确认。可直接在下方输入体验。</p>
   <div class="wb" id="wb">
-    <div class="wbcard"><div class="wbn" id="wbOpen">鈥?/div><div class="wbl">鍦ㄥ姙椤圭洰</div></div>
-    <div class="wbcard"><div class="wbn" id="wbTask">鈥?/div><div class="wbl">鎴戠殑寰呭姙</div></div>
-    <div class="wbcard"><div class="wbn" id="wbOver">鈥?/div><div class="wbl">閫炬湡</div></div>
-    <div class="wbcard"><div class="wbn" id="wbCfm">鈥?/div><div class="wbl">寰呯‘璁?/div></div>
+    <div class="wbcard"><div class="wbn" id="wbOpen">—</div><div class="wbl">在办项目</div></div>
+    <div class="wbcard"><div class="wbn" id="wbTask">—</div><div class="wbl">我的待办</div></div>
+    <div class="wbcard"><div class="wbn" id="wbOver">—</div><div class="wbl">逾期</div></div>
+    <div class="wbcard"><div class="wbn" id="wbCfm">—</div><div class="wbl">待确认</div></div>
   </div>
   <div class="cols">
     <section class="panel">
-      <div class="panelhead" id="leftTitle">浼佷笟寰俊绉佽亰 路 绠＄悊鍛樼敳</div>
+      <div class="panelhead" id="leftTitle">企业微信私聊 · 管理员甲</div>
       <div class="chat" id="chat"></div>
       <div class="inputbar">
-        <input id="inp" placeholder="璇寸偣浠€涔堬紝渚嬪锛氬鎴稟鎯冲仛澶栬妫€娴嬶紝涓嬩釜鏈堜氦浠? autocomplete="off">
-        <button class="primary" id="send">鍙戦€?/button>
+        <input id="inp" placeholder="说点什么，例如：客户A想做外观检测，下个月交付" autocomplete="off">
+        <button class="primary" id="send">发送</button>
       </div>
     </section>
     <section class="panel">
-      <div class="panelhead teal" id="stateTitle">鏈哄櫒浜烘鍦ㄧ淮鎶ょ殑宸ヤ綔鐘舵€?/div>
+      <div class="panelhead teal" id="stateTitle">机器人正在维护的工作状态</div>
       <div class="panelbody" id="state"></div>
     </section>
     <section class="panel">
-      <div class="panelhead" id="rightTitle">涓嬩竴姝ワ細璁╂湰浜虹‘璁?/div>
+      <div class="panelhead" id="rightTitle">下一步：让本人确认</div>
       <div class="panelbody" id="right"></div>
     </section>
   </div>
-  <div class="foot" id="foot">鑳借浣忓凡缁欏瓧娈碉紝鑳界户缁拷闂紱姝ｅ紡鍐欏叆涓庤崏绋挎竻妤氬尯鍒嗐€?/div>
-  <div class="fine"><span>璁捐绀烘剰 路 婕旂ず鏁版嵁 路 闈炰紒寰疄闄呮埅鍥?/span><span>绀轰緥鏅鸿兘 路 瀵硅瘽寮廈ot璇︾粏瀹炴柦鏂规 V3.0</span></div>
+  <div class="foot" id="foot">能记住已给字段，能继续追问；正式写入与草稿清楚区分。</div>
+  <div class="fine"><span>设计示意 · 演示数据 · 非企微实际截图</span><span>示例智能 · 对话式Bot详细实施方案 V3.0</span></div>
 </div>
 <script>
-/* ================= 涓庡悗绔?core/conv 涓€鑷寸殑瑙勫垯锛堢绾垮疄鐜帮級 ================= */
+/* ================= 与后端 core/conv 一致的规则（离线实现） ================= */
 const SLOTS = ['customer','businessType','workshop','requirement','source','deliveryDate'];
 const OWNERS = ['business','technical','commerce','finance'];
-const SLOT_CN = {customer:'瀹㈡埛',businessType:'绫诲瀷',workshop:'鍖哄煙',requirement:'闇€姹?,source:'鏉ユ簮',deliveryDate:'鐩爣'};
-const OWNER_CN = {business:'涓氬姟',technical:'鎶€鏈?,commerce:'鍟嗗姟',finance:'璐㈠姟'};
-const TYPES = ['宸ヤ笟瑙嗚','SOP瑙嗚AI璇嗗埆','鍙鍖栧钩鍙?,'AGV闆嗘垚'];
-const ASK = {customer:'杩欎欢浜嬫槸鍝釜瀹㈡埛锛?,workshop:'鍦ㄥ摢涓溅闂?鍖哄煙锛?,requirement:'鍏蜂綋瑕佹娴?鍋氫粈涔堬紵',source:'鏉ユ簮鏄粈涔堬紵锛堣€佸鎴?杞粙缁?灞曚細鈥︼級',deliveryDate:'鏈熸湜浠€涔堟椂鍊欏畬鎴愶紵锛堝 11鏈?0鏃ワ級'};
+const SLOT_CN = {customer:'客户',businessType:'类型',workshop:'区域',requirement:'需求',source:'来源',deliveryDate:'目标'};
+const OWNER_CN = {business:'业务',technical:'技术',commerce:'商务',finance:'财务'};
+const TYPES = ['工业视觉','SOP视觉AI识别','可视化平台','AGV集成'];
+const ASK = {customer:'这件事是哪个客户？',workshop:'在哪个车间/区域？',requirement:'具体要检测/做什么？',source:'来源是什么？（老客户/转介绍/展会…）',deliveryDate:'期望什么时候完成？（如 11月30日）'};
 
 function emptyDraft(){ return {fields:{customer:'',businessType:'',workshop:'',requirement:'',source:'',deliveryDate:''},owners:{business:'',technical:'',commerce:'',finance:''}}; }
 function extractDate(t){
-  let m=t.match(/(\d{4})[-/骞?](\d{1,2})[-/鏈?](\d{1,2})/); if(m)return `${m[1]}-${String(m[2]).padStart(2,'0')}-${String(m[3]).padStart(2,'0')}`;
-  m=t.match(/(\d{1,2})\s*鏈圽s*(\d{1,2})\s*[鏃ュ彿]?/); if(m)return `${new Date().getFullYear()}-${String(m[1]).padStart(2,'0')}-${String(m[2]).padStart(2,'0')}`;
+  let m=t.match(/(\d{4})[-/年.](\d{1,2})[-/月.](\d{1,2})/); if(m)return `${m[1]}-${String(m[2]).padStart(2,'0')}-${String(m[3]).padStart(2,'0')}`;
+  m=t.match(/(\d{1,2})\s*月\s*(\d{1,2})\s*[日号]?/); if(m)return `${new Date().getFullYear()}-${String(m[1]).padStart(2,'0')}-${String(m[2]).padStart(2,'0')}`;
   return '';
 }
 function ruleSlots(t){
   const o={}; const d=extractDate(t); if(d)o.deliveryDate=d;
   for(const bt of TYPES) if(t.includes(bt)) o.businessType=bt;
-  const w=t.match(/([涓€浜屼笁鍥涗簲鍏竷鍏節鍗乗d]+)\s*杞﹂棿/); if(w)o.workshop=`${w[1]}杞﹂棿`;
-  if(/鑰佸鎴穦杞粙缁峾灞曚細|绾夸笂|鐢佃瘽|鏈嬪弸/.test(t)){ const s=t.match(/(鑰佸鎴疯浆浠嬬粛|鑰佸鎴穦杞粙缁峾灞曚細|绾夸笂|鐢佃瘽)/); if(s)o.source=s[1]; }
-  const c=t.match(/(瀹㈡埛[0-9A-Za-z涓€浜屼笁鍥涗簲鍏竷鍏節鍗乚+)/)||t.match(/^([^\s锛?銆俔{2,12}?)(?:鎯硘瑕亅闇€瑕亅甯屾湜)/); if(c)o.customer=c[1];
-  const corr=t.match(/涓嶆槸[^锛?鏄痌{1,20}[锛?]?\s*[鏄敼]([\u4e00-\u9fa5A-Za-z0-9]{1,20})(?:锛寍,|銆倈$)/);
-  if(corr&&/瀹㈡埛/.test(corr[1])){ const m=corr[1].match(/瀹㈡埛[0-9A-Za-z涓€-鍗乚+/); o.customer=m?m[0]:corr[1]; }
-  if(/妫€娴媩璇嗗埆|缂洪櫡|鍒掍激|缂轰欢|澶栬|娴嬮噺|鍒嗘嫞/.test(t)){
-    let rq=t.replace(/^(瀹㈡埛[0-9A-Za-z涓€浜屼笁鍥涗簲鍏竷鍏節鍗乚+)/,'').replace(/^(鎯硘瑕亅闇€瑕亅甯屾湜)/,'');
-    const rm=rq.match(/((?:鎯冲仛|鍋殀瑕亅闇€瑕亅鏌妫€娴媩璇嗗埆)?[^锛?銆傦紱;]*(?:妫€娴媩璇嗗埆|缂洪櫡|鍒掍激|缂轰欢|澶栬|娴嬮噺|鍒嗘嫞)[^锛?銆傦紱;]*)/);
-    o.requirement=(rm?rm[1]:rq).replace(/^(鎯硘瑕亅闇€瑕亅甯屾湜|鍋?/,'').trim().slice(0,30);
+  const w=t.match(/([一二三四五六七八九十\d]+)\s*车间/); if(w)o.workshop=`${w[1]}车间`;
+  if(/老客户|转介绍|展会|线上|电话|朋友/.test(t)){ const s=t.match(/(老客户转介绍|老客户|转介绍|展会|线上|电话)/); if(s)o.source=s[1]; }
+  const c=t.match(/(客户[0-9A-Za-z一二三四五六七八九十]+)/)||t.match(/^([^\s，,。]{2,12}?)(?:想|要|需要|希望)/); if(c)o.customer=c[1];
+  const corr=t.match(/不是[^，,是]{1,20}[，,]?\s*[是改]([\u4e00-\u9fa5A-Za-z0-9]{1,20})(?:，|,|。|$)/);
+  if(corr&&/客户/.test(corr[1])){ const m=corr[1].match(/客户[0-9A-Za-z一-十]+/); o.customer=m?m[0]:corr[1]; }
+  if(/检测|识别|缺陷|划伤|缺件|外观|测量|分拣/.test(t)){
+    let rq=t.replace(/^(客户[0-9A-Za-z一二三四五六七八九十]+)/,'').replace(/^(想|要|需要|希望)/,'');
+    const rm=rq.match(/((?:想做|做|要|需要|查|检测|识别)?[^，,。；;]*(?:检测|识别|缺陷|划伤|缺件|外观|测量|分拣)[^，,。；;]*)/);
+    o.requirement=(rm?rm[1]:rq).replace(/^(想|要|需要|希望|做)/,'').trim().slice(0,30);
   }
   return o;
 }
 function ruleOwners(t){
-  const o={}; const g=(label)=>{ const m=t.match(new RegExp(label+'\\s*(?:鏄瘄涓簗:|锛??\\s*([\\u4e00-\\u9fa5A-Za-z]{1,6}?)(?=涓氬姟|鎶€鏈瘄鍟嗗姟|璐㈠姟|锛寍,|銆倈锛泑;|$|\\s)')); if(!m)return''; let v=m[1].trim(); if(v==='鎴?)v='绠＄悊鍛樼敳'; return v; };
-  const b=g('涓氬姟'),te=g('鎶€鏈?),c=g('鍟嗗姟'),f=g('璐㈠姟'); if(b)o.business=b; if(te)o.technical=te; if(c)o.commerce=c; if(f)o.finance=f; return o;
+  const o={}; const g=(label)=>{ const m=t.match(new RegExp(label+'\\s*(?:是|为|:|：)?\\s*([\\u4e00-\\u9fa5A-Za-z]{1,6}?)(?=业务|技术|商务|财务|，|,|。|；|;|$|\\s)')); if(!m)return''; let v=m[1].trim(); if(v==='我')v='管理员甲'; return v; };
+  const b=g('业务'),te=g('技术'),c=g('商务'),f=g('财务'); if(b)o.business=b; if(te)o.technical=te; if(c)o.commerce=c; if(f)o.finance=f; return o;
 }
 function mergeSlots(d,up){ const fields={...d.fields}; for(const k of SLOTS){const v=up[k]; if(v!==undefined&&v!==null&&String(v).trim()!=='')fields[k]=String(v).trim();}
   if(fields.businessType){const hit=TYPES.find(x=>x===fields.businessType)||TYPES.find(x=>fields.businessType.includes(x)); if(hit)fields.businessType=hit;}
@@ -127,38 +127,38 @@ function mergeSlots(d,up){ const fields={...d.fields}; for(const k of SLOTS){con
   return {fields,owners}; }
 function missingFields(d){ return SLOTS.filter(k=>!d.fields[k]); }
 function missingOwners(d){ return OWNERS.filter(k=>!d.owners[k]); }
-function looksIntake(t){ if(isCmd(t))return false; return /瀹㈡埛|鎯冲仛|闇€瑕亅瑕佹娴媩妫€娴媩璇嗗埆|缂洪櫡|浜や粯|杞﹂棿|鐜板満|绔嬮」|涓€涓」鐩?.test(t); }
-function isCmd(t){ return /^(鎴戠殑浠诲姟|鎴戠殑閫炬湡|椤圭洰$|鍟嗘満|鍋滄粸|甯姪|宸ヤ綔鍙皘缁勭粐鏋舵瀯|鐭ヨ瘑搴搢璐㈠姟鍙拌处|寰呭紑绁▅寰呮敹娆緗鎻愭姤璧勬枡|鐧昏鍚堝悓)/.test(t); }
+function looksIntake(t){ if(isCmd(t))return false; return /客户|想做|需要|要检测|检测|识别|缺陷|交付|车间|现场|立项|一个项目/.test(t); }
+function isCmd(t){ return /^(我的任务|我的逾期|项目$|商机|停滞|帮助|工作台|组织架构|知识库|财务台账|待开票|待收款|提报资料|登记合同)/.test(t); }
 function hasPending(){ return st.draft && missingFields(st.draft).length===0 && missingOwners(st.draft).length===0; }
 function payloadHash(d){ return JSON.stringify(d); }
 
-/* ================= 鐘舵€佹満 ================= */
+/* ================= 状态机 ================= */
 let st; // {draft, pending:null|{hash,id}, confirmed}
 function reset(){ st={draft:null, pending:null, confirmed:null, log:[]}; }
 
-/* ================= 鍦烘櫙鏁版嵁 ================= */
+/* ================= 场景数据 ================= */
 const SCENES = {
-  dialogue:{title:'涓€鍙ユ帴涓€鍙ワ紝閫愭鎶婁笟鍔¤娓呮',sub:'褰撳墠娑堟伅琛ュ厖鍓嶆枃锛屽厛褰㈡垚鑽夌锛涙寮忕珛椤瑰墠灞曠ず瀹屾暣纭銆?,
-    msgs:[['鎴?,'瀹㈡埛A鎯冲仛澶栬妫€娴嬶紝涓嬩釜鏈堜氦浠樸€?],['涓€鍙锋満','鍏堟暣鐞嗕负闇€姹傝崏绋裤€傚叿浣撳湪鍝釜杞﹂棿锛熻妫€娴嬩粈涔堢己闄凤紵'],['鎴?,'浜岃溅闂达紝鏌ュ垝浼ゅ拰缂轰欢銆?],['涓€鍙锋満','宸茶ˉ鍒板綋鍓嶈崏绋裤€傛潵婧愭槸浠€涔堬紵浜や粯鐩爣鍜屽叿浣撴棩鏈熻繕闇€纭銆?],['鎴?,'鑰佸鎴疯浆浠嬬粛銆?1鏈?0鏃ュ墠瀹屾垚鐜板満娴嬭瘯銆?],['涓€鍙锋満','鍏」宸查綈銆備笟鍔°€佹妧鏈€佸晢鍔°€佽储鍔″洓浣嶈礋璐ｄ汉鍒嗗埆鏄皝锛?],['鎴?,'涓氬姟鎴戯紝鎶€鏈柟妗堝伐绋嬪笀绀轰緥锛屽晢鍔″晢鍔′笓鍛樼ず渚嬶紝璐㈠姟璐㈠姟涓撳憳绀轰緥銆?],['涓€鍙锋満','灏嗘寜姝ょ珛椤癸細瀹㈡埛A-宸ヤ笟瑙嗚-浜岃溅闂?01锛屽苟涓烘柟妗堝伐绋嬪笀绀轰緥鐢熸垚鎶€鏈换鍔°€傜‘璁ゅ垱寤哄悧锛?]],
-    note:'杩欐槸銆岃竟鑱婅竟绔嬮」銆嶇殑鏁堟灉銆傚乏渚у垏鎹㈠満鏅悗锛屽彲鍐嶅垏鍥炪€屽疄鏃跺璇濄€嶈嚜宸辫緭鍏ャ€?},
-  memory:{title:'闅斿ぉ鍐嶉棶锛屼篃鑳芥帴鍥炲師鏉ョ殑璇濋',sub:'鍘嗗彶甯姪鐞嗚В鈥滄槰澶╅偅涓€濓紱鏈€鏂伴」鐩褰曞洖绛斺€滅幇鍦ㄦ€庝箞鏍封€濄€?,
-    msgs:[['鎴?,'瀹㈡埛A鐨勬柟妗堣繕缂轰粈涔堬紵'],['涓€鍙锋満','鐩墠缂虹幇鍦鸿妭鎷嶅拰鐜板満鐓х墖銆傛柟妗堣礋璐ｄ汉鏄柟妗堝伐绋嬪笀绀轰緥銆?],['sys','娆℃棩 路 鏈嶅姟宸查噸鍚?],['鎴?,'鏄ㄥぉ閭ｄ釜椤圭洰锛岀幇鍦ㄨ繕缂轰粈涔堬紵'],['涓€鍙锋満','鏄ㄥぉ璁ㄨ鐨勬槸瀹㈡埛A浜岃溅闂存娴嬨€備粖澶╅噸鏂版牳瀵癸細鐓х墖宸茶ˉ榻愶紝鐜板満鑺傛媿浠嶇己銆?]],
-    note:'鎽樿鏉ヨ嚜鎸佷箙鍘嗗彶锛堢嚎绱級锛涢」鐩幇鐘舵潵鑷疄鏃朵笟鍔¤褰曪紝閲嶆柊鏌ヨ锛屼笉鐓ф惉鏃х瓟妗堛€?},
-  handoff:{title:'鍥涗釜璐熻矗浜猴紝鍦ㄥ悇鑷鑱婇噷鎺ュ姏',sub:'璺ㄤ汉鍏变韩椤圭洰浜嬪疄鍜屼氦浠樺寘锛屾瘡涓汉淇濈暀鐙珛浼氳瘽銆?,
-    msgs:[['涓€鍙锋満','瀹㈡埛A鏂规浠诲姟宸叉寚娲剧粰浣狅紙鎶€鏈礋璐ｄ汉锛夈€傞渶姹傚熀绾垮拰鏈熸湜浜や粯鏃堕棿宸插叧鑱斻€?],['鏂规宸ョ▼甯堢ず渚?,'瀹㈡埛鍏蜂綋瑕佹娴嬩粈涔堬紵'],['涓€鍙锋満','浜岃溅闂存娴嬪垝浼ゅ拰缂轰欢銆傜幇鍦鸿妭鎷嶄粛寰呰ˉ鍏呫€備緷鎹細宸茬‘璁ら渶姹傚熀绾裤€?],['鏂规宸ョ▼甯堢ず渚?,'鏂规V1鍜孊OM鍑嗗濂戒簡锛屼氦缁欏晢鍔′笓鍛樼ず渚嬪鏍搞€?],['涓€鍙锋満','宸插噯澶囨彁浜ら瑙堬細鎶€鏈柟妗圴1銆佸晢鍔℃憳瑕併€佽幏鍑嗕及绠楄祫鏂欍€傜‘璁ゆ彁浜わ紵']],
-    note:'姣忛」鐩洓涓敮涓€璐ｄ换妲戒綅锛涙帴鍗曘€佹彁浜ゃ€佸鎵归兘缁戝畾鍏蜂綋浜哄拰鐗堟湰銆?}
+  dialogue:{title:'一句接一句，逐步把业务说清楚',sub:'当前消息补充前文，先形成草稿；正式立项前展示完整确认。',
+    msgs:[['我','客户A想做外观检测，下个月交付。'],['一号机','先整理为需求草稿。具体在哪个车间？要检测什么缺陷？'],['我','二车间，查划伤和缺件。'],['一号机','已补到当前草稿。来源是什么？交付目标和具体日期还需确认。'],['我','老客户转介绍。11月30日前完成现场测试。'],['一号机','六项已齐。业务、技术、商务、财务四位负责人分别是谁？'],['我','业务我，技术方案工程师示例，商务商务专员示例，财务财务专员示例。'],['一号机','将按此立项：客户A-工业视觉-二车间-01，并为方案工程师示例生成技术任务。确认创建吗？']],
+    note:'这是「边聊边立项」的效果。左侧切换场景后，可再切回「实时对话」自己输入。'},
+  memory:{title:'隔天再问，也能接回原来的话题',sub:'历史帮助理解“昨天那个”；最新项目记录回答“现在怎么样”。',
+    msgs:[['我','客户A的方案还缺什么？'],['一号机','目前缺现场节拍和现场照片。方案负责人是方案工程师示例。'],['sys','次日 · 服务已重启'],['我','昨天那个项目，现在还缺什么？'],['一号机','昨天讨论的是客户A二车间检测。今天重新核对：照片已补齐，现场节拍仍缺。']],
+    note:'摘要来自持久历史（线索）；项目现状来自实时业务记录，重新查询，不照搬旧答案。'},
+  handoff:{title:'四个负责人，在各自私聊里接力',sub:'跨人共享项目事实和交付包，每个人保留独立会话。',
+    msgs:[['一号机','客户A方案任务已指派给你（技术负责人）。需求基线和期望交付时间已关联。'],['方案工程师示例','客户具体要检测什么？'],['一号机','二车间检测划伤和缺件。现场节拍仍待补充。依据：已确认需求基线。'],['方案工程师示例','方案V1和BOM准备好了，交给商务专员示例审核。'],['一号机','已准备提交预览：技术方案V1、商务摘要、获准估算资料。确认提交？']],
+    note:'每项目四个唯一责任槽位；接单、提交、审批都绑定具体人和版本。'}
 };
 
-/* ================= 娓叉煋 ================= */
+/* ================= 渲染 ================= */
 const $=id=>document.getElementById(id);
 function el(html){const d=document.createElement('div');d.innerHTML=html.trim();return d.firstChild;}
 function renderChat(){
   const c=$('chat'); c.innerHTML='';
   for(const m of st.log){
     if(m[0]==='sys'){ c.appendChild(el(`<div class="msg sys">${m[1]}</div>`)); continue; }
-    const who=m[0]==='鎴??'鎴?:m[0];
-    const cls=(m[0]==='鎴?)?'msg mine':'msg';
-    const label=(m[0]==='鎴?)?'绠＄悊鍛樼敳':m[0];
+    const who=m[0]==='我'?'我':m[0];
+    const cls=(m[0]==='我')?'msg mine':'msg';
+    const label=(m[0]==='我')?'管理员甲':m[0];
     const node=el(`<div class="${cls}"><label>${label}</label><div></div></div>`);
     node.querySelector('div').textContent=m[1];
     c.appendChild(node);
@@ -167,38 +167,38 @@ function renderChat(){
 }
 function renderState(){
   const s=$('state'); const d=st.draft;
-  if(!d){ s.innerHTML='<div class="block"><b>褰撳墠璇濋</b><p>锛堢┖锛夎涓€鍙ラ渶姹傦紝鎴戞潵寤烘。銆?/p></div>'; return; }
+  if(!d){ s.innerHTML='<div class="block"><b>当前话题</b><p>（空）说一句需求，我来建档。</p></div>'; return; }
   const f=d.fields,o=d.owners;
-  const line=(k,v)=>`<span class="${v?'slot':'miss'}">${SLOT_CN[k]}锛?{v||'鏈～'}</span>`;
-  const ol=(k,v)=>`<span class="${v?'slot':'miss'}">${OWNER_CN[k]}锛?{v||'鏈～'}</span>`;
+  const line=(k,v)=>`<span class="${v?'slot':'miss'}">${SLOT_CN[k]}：${v||'未填'}</span>`;
+  const ol=(k,v)=>`<span class="${v?'slot':'miss'}">${OWNER_CN[k]}：${v||'未填'}</span>`;
   s.innerHTML=
-    `<div class="block"><b>褰撳墠璇濋</b><p>${f.customer?f.customer+' 路 ':'鏂?}闇€姹傝崏绋?/p></div>`+
-    `<div class="block"><b>鑽夌鍐呭锛堝叚椤癸級</b><p>${SLOTS.map(k=>line(k,f[k])).join('<br>')}</p></div>`+
-    `<div class="block"><b>鍥涗綅璐熻矗浜?/b><p>${OWNERS.map(k=>ol(k,o[k])).join('<br>')}</p></div>`;
+    `<div class="block"><b>当前话题</b><p>${f.customer?f.customer+' · ':'新'}需求草稿</p></div>`+
+    `<div class="block"><b>草稿内容（六项）</b><p>${SLOTS.map(k=>line(k,f[k])).join('<br>')}</p></div>`+
+    `<div class="block"><b>四位负责人</b><p>${OWNERS.map(k=>ol(k,o[k])).join('<br>')}</p></div>`;
 }
 function renderRight(){
   const s=$('right'); const d=st.draft;
-  if(st.confirmed){ s.innerHTML=`<div class="block"><b>鉁?宸插垱寤虹珛椤?/b><p>缂栧彿 ${st.confirmed}</p></div>`; return; }
-  if(!d){ s.innerHTML='<div class="block"><b>涓嬩竴姝?/b><p>鍏堝憡璇夋垜瀹㈡埛涓庨渶姹傦紝鎴戦€愰」琛ラ棶銆?/p></div>'; return; }
+  if(st.confirmed){ s.innerHTML=`<div class="block"><b>✅ 已创建立项</b><p>编号 ${st.confirmed}</p></div>`; return; }
+  if(!d){ s.innerHTML='<div class="block"><b>下一步</b><p>先告诉我客户与需求，我逐项补问。</p></div>'; return; }
   const mf=missingFields(d), mo=missingOwners(d);
   if(mf.length||mo.length){
-    s.innerHTML=`<div class="block"><b>杩橀渶琛ュ厖</b><p>${[...mf.map(k=>SLOT_CN[k]),...mo.map(k=>OWNER_CN[k]+'璐熻矗浜?)].map(x=>'<span class="miss">'+x+'</span>').join('銆?)}</p></div>`+
-      `<div class="block"><b>瑙勫垯</b><p>鍏」涓庡洓璐熻矗浜轰笉榻愶紝涓嶇敓鎴愮紪鍙枫€佷笉娲惧崟銆?/p></div>`;
+    s.innerHTML=`<div class="block"><b>还需补充</b><p>${[...mf.map(k=>SLOT_CN[k]),...mo.map(k=>OWNER_CN[k]+'负责人')].map(x=>'<span class="miss">'+x+'</span>').join('、')}</p></div>`+
+      `<div class="block"><b>规则</b><p>六项与四负责人不齐，不生成编号、不派单。</p></div>`;
     return;
   }
-  // 榻愬叏 鈫?纭
+  // 齐全 → 确认
   s.innerHTML=
-    `<div class="block"><b>绔嬮」纭棰勮</b><p>灏嗗垱寤?${d.fields.customer}-${d.fields.businessType}-${d.fields.workshop}-NN锛屽苟涓恒€?{d.owners.technical}銆嶇敓鎴愭妧鏈换鍔°€?/p></div>`+
-    `<div class="actions"><button id="btnMod">缁х画淇敼</button><button class="primary" id="btnOk">纭绔嬮」</button></div>`+
-    `<div class="block"><b>濡傛灉鐢ㄦ埛鏀规棩鏈?/b><p>鏇存柊鑽夌锛屽師纭澶辨晥锛涢噸鏂板睍绀烘渶缁堝唴瀹广€?/p></div>`+
-    `<div class="block"><b>杩欐椂灏氭湭鍙戠敓浠€涔?/b><p>娌℃湁姝ｅ紡缂栧彿锛涙病鏈夊澶栧彂閫侊紱娌℃湁鎶婅崏绋垮綋姝ｅ紡椤圭洰銆?/p></div>`;
+    `<div class="block"><b>立项确认预览</b><p>将创建 ${d.fields.customer}-${d.fields.businessType}-${d.fields.workshop}-NN，并为「${d.owners.technical}」生成技术任务。</p></div>`+
+    `<div class="actions"><button id="btnMod">继续修改</button><button class="primary" id="btnOk">确认立项</button></div>`+
+    `<div class="block"><b>如果用户改日期</b><p>更新草稿，原确认失效；重新展示最终内容。</p></div>`+
+    `<div class="block"><b>这时尚未发生什么</b><p>没有正式编号；没有对外发送；没有把草稿当正式项目。</p></div>`;
   const ok=$('btnOk'), mod=$('btnMod');
-  if(ok) ok.onclick=()=>{ st.confirmed='XM-'+new Date().toISOString().slice(0,10).replace(/-/g,'')+'-01'; st.log.push(['sys','宸插垱寤洪」鐩苟鐢熸垚缂栧彿锛屽洓璐熻矗浜虹粦瀹氾紝鎶€鏈换鍔¤褰曘€?]); refresh(); };
-  if(mod) mod.onclick=()=>{ doc('缁х画淇敼璇风洿鎺ヨ锛屼緥濡傘€屾棩鏈熸敼鎴?2鏈?鏃ャ€嶃€屼笉鏄鎴稟锛屾槸瀹㈡埛B銆嶃€?); };
+  if(ok) ok.onclick=()=>{ st.confirmed='XM-'+new Date().toISOString().slice(0,10).replace(/-/g,'')+'-01'; st.log.push(['sys','已创建项目并生成编号，四负责人绑定，技术任务记录。']); refresh(); };
+  if(mod) mod.onclick=()=>{ doc('继续修改请直接说，例如「日期改成12月2日」「不是客户A，是客户B」。'); };
 }
-function refresh(){ renderChat(); renderState(); renderRight(); const sc=SCENES[current]; $('foot').textContent=(sc&&sc.note)||'鑳借浣忓凡缁欏瓧娈碉紝鑳界户缁拷闂紱姝ｅ紡鍐欏叆涓庤崏绋挎竻妤氬尯鍒嗐€?; renderWB(); }
+function refresh(){ renderChat(); renderState(); renderRight(); const sc=SCENES[current]; $('foot').textContent=(sc&&sc.note)||'能记住已给字段，能继续追问；正式写入与草稿清楚区分。'; renderWB(); }
 function renderWB(){
-  // 宸ヤ綔鍙颁晶鏍忥紙婕旂ず鏁板€硷紝闅忓綋鍓嶄細璇濈姸鎬佽仈鍔?寰呯‘璁?锛?
+  // 工作台侧栏（演示数值，随当前会话状态联动"待确认"）
   $('wbOpen').textContent = '23';
   $('wbTask').textContent = '0';
   $('wbOver').textContent = '5';
@@ -206,49 +206,49 @@ function renderWB(){
   $('wbCfm').textContent = cfm;
 }
 
-/* ================= 瀵硅瘽鏍稿績锛氬鐞嗕竴鏉＄敤鎴疯緭鍏?================= */
+/* ================= 对话核心：处理一条用户输入 ================= */
 function handle(text){
-  st.log.push(['鎴?,text]);
+  st.log.push(['我',text]);
   const t=text.trim();
-  // 甯姪
-  if(/^(甯姪|help|\?|锛?$/i.test(t)){ st.log.push(['涓€鍙锋満','鐩存帴璇撮渶姹傚嵆鍙珛椤癸紱涔熷彲闂€岄」鐩€嶃€屾垜鐨勪换鍔°€嶃€屽晢鏈恒€嶃€傛垜杈硅亰杈规敹闆嗭紝涓嶉綈浼氳拷闂€?]); return refresh(); }
-  // 纭
-  if(/^(纭|纭绔嬮」|灏辨寜杩欎釜寤簗灏辫繖涓獆鍙互)$/.test(t)){
-    if(hasPending()){ st.confirmed='XM-'+new Date().toISOString().slice(0,10).replace(/-/g,'')+'-01'; st.log.push(['sys','宸插垱寤洪」鐩苟鐢熸垚缂栧彿锛屽洓璐熻矗浜虹粦瀹氾紝鎶€鏈换鍔¤褰曘€?]); }
-    else st.log.push(['涓€鍙锋満','褰撳墠娌℃湁鍙‘璁ょ殑绔嬮」銆?]);
+  // 帮助
+  if(/^(帮助|help|\?|？)$/i.test(t)){ st.log.push(['一号机','直接说需求即可立项；也可问「项目」「我的任务」「商机」。我边聊边收集，不齐会追问。']); return refresh(); }
+  // 确认
+  if(/^(确认|确认立项|就按这个建|就这个|可以)$/.test(t)){
+    if(hasPending()){ st.confirmed='XM-'+new Date().toISOString().slice(0,10).replace(/-/g,'')+'-01'; st.log.push(['sys','已创建项目并生成编号，四负责人绑定，技术任务记录。']); }
+    else st.log.push(['一号机','当前没有可确认的立项。']);
     return refresh();
   }
-  // 鍙栨秷
-  if(/^(鍙栨秷|绠椾簡|涓嶇敤浜?$/.test(t)){ if(st.pending)st.pending=null; st.draft=null; st.log.push(['涓€鍙锋満','宸插彇娑堬紝鏈墽琛屼换浣曟寮忓姩浣溿€?]); return refresh(); }
-  // 鍛戒护绫伙紙婕旂ず锛氫粎鎻愮ず璧板懡浠ゅ眰锛?
-  if(isCmd(t)){ st.log.push(['涓€鍙锋満','锛堟煡璇?鍛戒护锛?+t+'锛夋紨绀洪〉涓嶈繛鍚庣锛涚湡瀹炵郴缁熶細璧板懡浠ゅ伐鍏峰眰杩斿洖瀹炴椂缁撴灉銆?]); return refresh(); }
-  // 绔嬮」鏀堕泦
+  // 取消
+  if(/^(取消|算了|不用了)$/.test(t)){ if(st.pending)st.pending=null; st.draft=null; st.log.push(['一号机','已取消，未执行任何正式动作。']); return refresh(); }
+  // 命令类（演示：仅提示走命令层）
+  if(isCmd(t)){ st.log.push(['一号机','（查询/命令：'+t+'）演示页不连后端；真实系统会走命令工具层返回实时结果。']); return refresh(); }
+  // 立项收集
   if(st.draft || looksIntake(t)){
     const merged=mergeSlots(st.draft||emptyDraft(), {...ruleSlots(t), owners:ruleOwners(t)});
     st.draft=merged;
     const mf=missingFields(merged), mo=missingOwners(merged);
-    const inval = st.pending ? '锛堝唴瀹瑰凡鏇存柊锛屼箣鍓嶇殑纭宸插け鏁堬紝璇蜂互鏈€鏂板唴瀹逛负鍑嗐€傦級' : '';
+    const inval = st.pending ? '（内容已更新，之前的确认已失效，请以最新内容为准。）' : '';
     st.pending=null;
-    if(mf.length){ const nxt=['customer','workshop','requirement','source','deliveryDate'].find(k=>mf.includes(k)); st.log.push(['涓€鍙锋満',`宸茶ˉ鍒板綋鍓嶈崏绋裤€?{ASK[nxt]||'璇风户缁ˉ鍏呫€?}`+inval]); }
-    else if(mo.length){ st.log.push(['涓€鍙锋満',`鍏」宸查綈銆傚洓浣嶈礋璐ｄ汉鍒嗗埆鏄皝锛燂紙缂猴細${mo.map(k=>OWNER_CN[k]).join('銆?)}锛塡n渚嬶細涓氬姟鎴戯紝鎶€鏈柟妗堝伐绋嬪笀绀轰緥锛屽晢鍔″晢鍔′笓鍛樼ず渚嬶紝璐㈠姟璐㈠姟涓撳憳绀轰緥銆俙+inval]); }
-    else { st.pending={hash:payloadHash(merged)}; st.log.push(['涓€鍙锋満','鑽夋宸查綈锛岃纭锛氫互涓嬪皢绔嬮」骞剁敓鎴愮紪鍙枫€佹淳鎶€鏈换鍔°€?+inval]); }
+    if(mf.length){ const nxt=['customer','workshop','requirement','source','deliveryDate'].find(k=>mf.includes(k)); st.log.push(['一号机',`已补到当前草稿。${ASK[nxt]||'请继续补充。'}`+inval]); }
+    else if(mo.length){ st.log.push(['一号机',`六项已齐。四位负责人分别是谁？（缺：${mo.map(k=>OWNER_CN[k]).join('、')}）\n例：业务我，技术方案工程师示例，商务商务专员示例，财务财务专员示例。`+inval]); }
+    else { st.pending={hash:payloadHash(merged)}; st.log.push(['一号机','草案已齐，请确认：以下将立项并生成编号、派技术任务。'+inval]); }
     return refresh();
   }
-  st.log.push(['涓€鍙锋満','鎴戝彲浠ュ府浣犵珛椤广€佹煡杩涘睍銆佺湅浠诲姟銆傝涓嶈寮€濮嬫弿杩颁竴涓鎴烽渶姹傦紵']);
+  st.log.push(['一号机','我可以帮你立项、查进展、看任务。要不要开始描述一个客户需求？']);
   refresh();
 }
 function doc(msg){ st.log.push(['sys',msg]); refresh(); }
 
-/* ================= 鍦烘櫙鍒囨崲 ================= */
+/* ================= 场景切换 ================= */
 let current='live';
 function loadScene(id){
   current=id; reset();
   const s=SCENES[id];
-  if(!s){ $('title').textContent='涓€鍙ヨ瘽涓€鍙ヨ瘽锛屾妸涓氬姟璇存竻妤?; $('sub').textContent='褰撳墠娑堟伅琛ュ厖鍓嶆枃锛屽厛褰㈡垚鑽夌锛涙寮忕珛椤瑰墠灞曠ず瀹屾暣纭銆傚彲鐩存帴鍦ㄤ笅鏂硅緭鍏ヤ綋楠屻€?; st.log=[['sys','璇曠潃杈撳叆锛氬鎴稟鎯冲仛澶栬妫€娴嬶紝涓嬩釜鏈堜氦浠?]]; return refresh(); }
+  if(!s){ $('title').textContent='一句话一句话，把业务说清楚'; $('sub').textContent='当前消息补充前文，先形成草稿；正式立项前展示完整确认。可直接在下方输入体验。'; st.log=[['sys','试着输入：客户A想做外观检测，下个月交付']]; return refresh(); }
   $('title').textContent=s.title; $('sub').textContent=s.sub;
   st.log = s.msgs.map(m=>m[0]==='sys'?['sys',m[1]]:[m[0],m[1]]);
-  // 鐢卞璇濋噸寤鸿崏绋跨姸鎬?
-  for(const m of s.msgs){ if(m[0]==='鎴?){ const merged=mergeSlots(st.draft||emptyDraft(),{...ruleSlots(m[1]),owners:ruleOwners(m[1])}); st.draft=merged; } }
+  // 由对话重建草稿状态
+  for(const m of s.msgs){ if(m[0]==='我'){ const merged=mergeSlots(st.draft||emptyDraft(),{...ruleSlots(m[1]),owners:ruleOwners(m[1])}); st.draft=merged; } }
   refresh();
 }
 $('scene').onchange=e=>loadScene(e.target.value);
@@ -256,11 +256,10 @@ $('send').onclick=()=>{ const v=$('inp').value.trim(); if(!v)return; $('inp').va
 $('inp').addEventListener('keydown',e=>{ if(e.key==='Enter')$('send').click(); });
 
 loadScene('live');
-// 鑷姩婕旂ず閽╁瓙锛?demo=1 鏃跺洖鏀句竴杞杞敹闆嗭紙渚涙埅鍥?鑷锛?
+// 自动演示钩子：?demo=1 时回放一轮多轮收集（供截图/自检）
 if (/[?&]demo=1/.test(location.search)) {
-  ['瀹㈡埛A鎯冲仛澶栬妫€娴嬶紝涓嬩釜鏈堜氦浠?,'浜岃溅闂达紝鏌ュ垝浼ゅ拰缂轰欢','宸ヤ笟瑙嗚锛岃€佸鎴疯浆浠嬬粛锛?1鏈?0鏃ュ墠瀹屾垚鐜板満娴嬭瘯','涓氬姟鎴戯紝鎶€鏈柟妗堝伐绋嬪笀绀轰緥锛屽晢鍔″晢鍔′笓鍛樼ず渚嬶紝璐㈠姟璐㈠姟涓撳憳绀轰緥'].forEach(x=>handle(x));
+  ['客户A想做外观检测，下个月交付','二车间，查划伤和缺件','工业视觉，老客户转介绍，11月30日前完成现场测试','业务我，技术方案工程师示例，商务商务专员示例，财务财务专员示例'].forEach(x=>handle(x));
 }
 </script>
 </body>
 </html>
-

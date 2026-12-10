@@ -635,6 +635,64 @@ export function ensureCollab() {
     );
     CREATE INDEX IF NOT EXISTS idx_card_action_status ON card_actions(status);
     CREATE INDEX IF NOT EXISTS idx_card_action_object ON card_actions(object_type, object_id);
+
+    -- ============================================================
+    -- 项目看板（按项目清单 Excel 原表结构）
+    --   project_board_projects：项目级字段（项目名/编号/联系人/位置/是否已出方案）
+    --   project_board_items：一个项目下多条识别内容（识别类型/内容/数量）
+    --   项目级字段在页面按合并单元格展示；所有登录用户可编辑，变更写审计表。
+    -- ============================================================
+    CREATE TABLE IF NOT EXISTS project_board_projects (
+      id TEXT PRIMARY KEY,
+      project_id TEXT,
+      project_number TEXT,
+      name TEXT NOT NULL,
+      contact TEXT,
+      location TEXT,
+      proposal_status TEXT,
+      sort_order INTEGER NOT NULL DEFAULT 0,
+      revision INTEGER NOT NULL DEFAULT 0,
+      created_by TEXT,
+      created_at TEXT NOT NULL,
+      updated_by TEXT,
+      updated_at TEXT NOT NULL
+    );
+    CREATE UNIQUE INDEX IF NOT EXISTS idx_pb_project_number
+      ON project_board_projects(project_number)
+      WHERE project_number IS NOT NULL AND project_number <> '';
+    CREATE INDEX IF NOT EXISTS idx_pb_sort ON project_board_projects(sort_order, created_at);
+
+    CREATE TABLE IF NOT EXISTS project_board_items (
+      id TEXT PRIMARY KEY,
+      board_project_id TEXT NOT NULL,
+      recognition_type TEXT,
+      recognition_content TEXT,
+      quantity REAL,
+      sort_order INTEGER NOT NULL DEFAULT 0,
+      created_at TEXT NOT NULL,
+      updated_at TEXT NOT NULL
+    );
+    CREATE INDEX IF NOT EXISTS idx_pb_item_project
+      ON project_board_items(board_project_id, sort_order, created_at);
+
+    CREATE TABLE IF NOT EXISTS project_board_audit (
+      id TEXT PRIMARY KEY,
+      board_project_id TEXT,
+      action TEXT NOT NULL,
+      actor_userid TEXT,
+      actor_name TEXT,
+      before_json TEXT,
+      after_json TEXT,
+      at TEXT NOT NULL
+    );
+    CREATE INDEX IF NOT EXISTS idx_pb_audit_project
+      ON project_board_audit(board_project_id, at);
+
+    CREATE TABLE IF NOT EXISTS project_board_meta (
+      key TEXT PRIMARY KEY,
+      value TEXT,
+      updated_at TEXT NOT NULL
+    );
   `);
   // 旧库补列迁移（CREATE TABLE IF NOT EXISTS 不会给已存在的表加新列，需幂等 ALTER）
   const ensureColumn = (table, col, ddl) => {
@@ -710,6 +768,9 @@ export function __resetCollabForTest() {
   db.exec('DELETE FROM assignment_rules; DELETE FROM project_members;');
   db.exec('DELETE FROM stage_assignments; DELETE FROM stage_handoffs;');
   db.exec('DELETE FROM project_execution; DELETE FROM implementation_events;');
+  try {
+    db.exec('DELETE FROM project_board_items; DELETE FROM project_board_projects; DELETE FROM project_board_audit; DELETE FROM project_board_meta;');
+  } catch { /* ignore */ }
   // 文件导入暂存 + 产物元数据（C16）
   try { db.exec('DELETE FROM file_imports;'); } catch { /* ignore */ }
   try {

@@ -34,6 +34,7 @@ import * as NOTIFICATIONS from '../src/core/collab/notificationCenter.js';
 import * as LEADS from '../src/core/collab/leadIntake.js';
 import * as CUSTOMER_WORKSPACE from '../src/core/collab/customerWorkspace.js';
 import * as WORKBENCH_OVERVIEW from '../src/core/collab/workbenchOverview.js';
+import * as PROJECT_BOARD from '../src/core/collab/projectBoard.js';
 import * as IMPORT_EXPORT from '../src/core/collab/importExportWorkspace.js';
 import * as BUSINESS_TYPES from '../src/core/collab/businessTypes.js';
 import * as IDENTITY from '../src/core/identity/service.js';
@@ -1093,6 +1094,48 @@ export async function handleServiceRoutes(ctx) {
   }
   if (method === 'POST' && p === '/api/workbench/quick-create') {
     reply(send, WORKBENCH_OVERVIEW.saveQuickCreatePreferences(user, body || {}));
+    return true;
+  }
+
+  // ---------------------------------------------------------
+  // 项目看板（项目清单 Excel 表结构）：所有登录用户可查看、可编辑。
+  // 写操作保留修改前快照与操作人，不做岗位裁剪；任何登录用户都可维护。
+  // ---------------------------------------------------------
+  if (method === 'GET' && p === '/api/project-board') {
+    reply(send, {
+      ok: true,
+      projects: PROJECT_BOARD.listProjectBoard(),
+      columns: [
+        '项目名', '项目编号', '项目联系人', '项目位置',
+        '识别类型', '识别内容', '数量（套）', '是否已出方案',
+      ],
+    });
+    return true;
+  }
+  if (method === 'POST' && p === '/api/project-board/projects') {
+    reply(send, PROJECT_BOARD.createProjectBoardProject(user, body || {}), { okCode: 201 });
+    return true;
+  }
+  if (method === 'PATCH' && (m = p.match(/^\/api\/project-board\/projects\/([^/]+)$/))) {
+    reply(send, PROJECT_BOARD.updateProjectBoardProject(
+      user,
+      decodeURIComponent(m[1]),
+      body || {},
+      { expectedRevision: body?.expectedRevision ?? null },
+    ));
+    return true;
+  }
+  if (method === 'POST' && (m = p.match(/^\/api\/project-board\/projects\/([^/]+)\/delete$/))) {
+    reply(send, PROJECT_BOARD.deleteProjectBoardProject(user, decodeURIComponent(m[1])));
+    return true;
+  }
+  if (method === 'GET' && (m = p.match(/^\/api\/project-board\/projects\/([^/]+)\/audit$/))) {
+    reply(send, {
+      ok: true,
+      items: PROJECT_BOARD.listProjectBoardAudit(decodeURIComponent(m[1]), {
+        limit: url.searchParams.get('limit'),
+      }),
+    });
     return true;
   }
 

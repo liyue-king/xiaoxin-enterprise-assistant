@@ -16,6 +16,7 @@ import ImportExportPanel from '../shared/components/ImportExportPanel.vue';
 import LeadWorkspacePanel from '../shared/components/LeadWorkspacePanel.vue';
 import NotificationCenterPanel from '../shared/components/NotificationCenterPanel.vue';
 import OpportunityDetail from '../shared/components/OpportunityDetail.vue';
+import ProjectBoardPanel from '../shared/components/ProjectBoardPanel.vue';
 import QuickCreatePanel from '../shared/components/QuickCreatePanel.vue';
 import StateBlock from '../shared/components/StateBlock.vue';
 import StatusPill from '../shared/components/StatusPill.vue';
@@ -145,6 +146,7 @@ const includeEndedDrilldown = ref(false);
 const customerFilter = ref('all');
 const contractFilter = ref('all');
 const projectFilter = ref('all');
+const projectView = ref('board');
 const numberBusy = ref(false);
 const numberError = ref('');
 const numberDraft = ref(null);
@@ -393,7 +395,7 @@ const title = computed(() => ({
   pending: '确认中心',
   'follow-plans': '跟进计划',
   notifications: '通知与协作',
-  projects: '项目',
+  projects: '项目看板',
   numbers: '项目编号',
 }[page.value] || '工作台'));
 
@@ -1801,51 +1803,52 @@ start();
         </template>
 
         <template v-else-if="page === 'projects'">
-          <div class="mobile-search">
-            <AppIcon name="search" :size="18" />
-            <input v-model="search" type="search" :placeholder="searchPlaceholder()" />
-          </div>
           <div class="mobile-filter-row">
-            <button type="button" :class="{ active: projectFilter === 'all' }" @click="projectFilter = 'all'">全部项目</button>
-            <button type="button" :class="{ active: projectFilter === 'mine' }" @click="projectFilter = 'mine'">我负责的</button>
-            <button type="button" :class="{ active: projectFilter === 'unassigned' }" @click="projectFilter = 'unassigned'">负责人待补齐</button>
-            <button type="button" :class="{ active: projectFilter === 'spare' }" @click="projectFilter = 'spare'">备品备件</button>
+            <button type="button" :class="{ active: projectView === 'board' }" @click="projectView = 'board'">项目看板</button>
+            <button type="button" :class="{ active: projectView === 'delivery' }" @click="projectView = 'delivery'">交付项目</button>
           </div>
-          <StateBlock
-            v-if="errors.projects"
-            tone="error"
-            title="项目数据读取失败"
-            :description="errors.projects"
-            action-label="重试"
-            @action="loadProjects"
-          />
-          <StateBlock v-else-if="state.loading.projects" tone="loading" title="正在读取项目" />
-          <StateBlock v-else-if="filteredProjects.length === 0" title="暂无项目" description="调整筛选范围，或由项目负责人补充成员。" />
-          <section v-else class="mobile-card-list">
-            <button
-              v-for="project in filteredProjects"
-              :key="project.id"
-              class="mobile-project-card"
-              type="button"
-              @click="openProject(project)"
-            >
-              <div class="mobile-card-heading">
-                <div><h3>{{ project.name }}</h3><p>{{ project.company || '未关联客户' }}</p></div>
-                <StatusPill tone="blue">{{ project.stage || '推进中' }}</StatusPill>
-              </div>
-              <strong>{{ project.number || '未编号' }}</strong>
-              <div class="mobile-project-meta">
-                <span>{{ project.businessType || '类型未填' }}</span>
-                <span>{{ project.deliveryDate ? `交付 ${dateOnly(project.deliveryDate)}` : '交付待定' }}</span>
-              </div>
-              <div class="project-owner-line">
-                <span v-for="(owner, role) in (project.owners || {})" :key="role">
-                  {{ initials(projectOwnerName(owner)) }}
-                </span>
-                <small>{{ project.requirement || '需求待补充' }}</small>
-              </div>
-            </button>
-          </section>
+          <ProjectBoardPanel v-if="projectView === 'board'" mobile />
+          <template v-else>
+            <div class="mobile-search">
+              <AppIcon name="search" :size="18" />
+              <input v-model="search" type="search" :placeholder="searchPlaceholder()" />
+            </div>
+            <StateBlock
+              v-if="errors.projects"
+              tone="error"
+              title="项目数据读取失败"
+              :description="errors.projects"
+              action-label="重试"
+              @action="loadProjects"
+            />
+            <StateBlock v-else-if="state.loading.projects" tone="loading" title="正在读取项目" />
+            <StateBlock v-else-if="filteredProjects.length === 0" title="暂无项目" description="项目负责人补充成员后，交付项目会显示在这里。" />
+            <section v-else class="mobile-card-list">
+              <button
+                v-for="project in filteredProjects"
+                :key="project.id"
+                class="mobile-project-card"
+                type="button"
+                @click="openProject(project)"
+              >
+                <div class="mobile-card-heading">
+                  <div><h3>{{ project.name }}</h3><p>{{ project.company || '未关联客户' }}</p></div>
+                  <StatusPill tone="blue">{{ project.stage || '推进中' }}</StatusPill>
+                </div>
+                <strong>{{ project.number || '未编号' }}</strong>
+                <div class="mobile-project-meta">
+                  <span>{{ project.businessType || '类型未填' }}</span>
+                  <span>{{ project.deliveryDate ? `交付 ${dateOnly(project.deliveryDate)}` : '交付待定' }}</span>
+                </div>
+                <div class="project-owner-line">
+                  <span v-for="(owner, role) in (project.owners || {})" :key="role">
+                    {{ initials(projectOwnerName(owner)) }}
+                  </span>
+                  <small>{{ project.requirement || '需求待补充' }}</small>
+                </div>
+              </button>
+            </section>
+          </template>
         </template>
 
         <template v-else-if="page === 'numbers'">

@@ -1,0 +1,75 @@
+{
+  "version": "2026-12-10",
+  "source": "项目清单.xlsx / 工作表：项目报表",
+  "projects": [
+    {
+      "name": "示例客户BMLCC车间工服检测",
+      "number": "AI-26-001",
+      "contact": "项目联系人示例二",
+      "location": "示例生产车间",
+      "proposalStatus": "是",
+      "items": [
+        { "recognitionType": "目标识别", "recognitionContent": "更衣室（未穿戴防护服/未穿手套）", "quantity": 1 },
+        { "recognitionType": "目标识别", "recognitionContent": "风淋门内侧（未穿戴防护服）", "quantity": 1 },
+        { "recognitionType": "目标识别", "recognitionContent": "风淋门外侧（违规穿戴防护服）", "quantity": 1 }
+      ]
+    },
+    {
+      "name": "示例客户BPKG车间的口罩和人脸识别项目",
+      "number": "AI-26-008",
+      "contact": "项目联系人示例",
+      "location": "示例生产车间",
+      "proposalStatus": "已现场测试",
+      "items": [
+        { "recognitionType": "目标识别", "recognitionContent": "产线（未戴口罩）", "quantity": 13 }
+      ]
+    },
+    {
+      "name": "示例客户A防护服识别",
+      "number": "AI-26-011",
+      "contact": "项目联系人示例",
+      "location": "待确认位置",
+      "proposalStatus": "是",
+      "items": [
+        { "recognitionType": "目标识别", "recognitionContent": "第一更衣室(未穿戴防护服)", "quantity": 1 },
+        { "recognitionType": "目标识别", "recognitionContent": "第二更衣室(未穿戴防护服)", "quantity": 2 },
+        { "recognitionType": "目标识别", "recognitionContent": "缓冲间（未穿戴防护服）", "quantity": 1 },
+        { "recognitionType": "目标识别", "recognitionContent": "废膜房（违规穿戴防护服）", "quantity": 1 }
+      ]
+    },
+    {
+      "name": "示例客户C洗手风淋工服识别项目",
+      "number": "AI-26-009",
+      "contact": "项目联系人示例三",
+      "location": "示例生产车间",
+      "proposalStatus": "否",
+      "items": [
+        { "recognitionType": "目标识别", "recognitionContent": "更衣室（未穿戴防护服）", "quantity": 1 },
+        { "recognitionType": "SOP", "recognitionContent": "更衣室（风淋计时）", "quantity": 1 },
+        { "recognitionType": "SOP", "recognitionContent": "车间内侧（风淋计时）", "quantity": 1 },
+        { "recognitionType": "SOP", "recognitionContent": "更衣室（洗手计时）", "quantity": 1 }
+      ]
+    },
+    {
+      "name": "劳保用品检测和设备规范检测",
+      "number": "AI-26-010",
+      "contact": "项目联系人示例四",
+      "location": "待确认位置",
+      "proposalStatus": "否",
+      "items": [
+        { "recognitionType": "", "recognitionContent": "需求正在整理", "quantity": null }
+      ]
+    },
+    {
+      "name": "示例客户BMLCC车间工服检测",
+      "number": "AI-26-013",
+      "contact": "项目联系人示例五",
+      "location": "待确认位置",
+      "proposalStatus": "是",
+      "items": [
+        { "recognitionType": "目标检测", "recognitionContent": "更衣室(未穿戴防护服)", "quantity": 5 },
+        { "recognitionType": "目标检测", "recognitionContent": "仓库(违规穿戴穿戴防护服)", "quantity": 2 }
+      ]
+    }
+  ]
+}

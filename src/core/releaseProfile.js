@@ -152,6 +152,8 @@ const CRM_PROJECT_READ_APIS = Object.freeze([
   /^\/api\/projects\/[^/]+$/,
   /^\/api\/projects\/[^/]+\/progress$/,
   /^\/api\/projects\/[^/]+\/members$/,
+  /^\/api\/project-board$/,
+  /^\/api\/project-board\/projects\/[^/]+\/audit$/,
   /^\/api\/taskwork$/,
   /^\/api\/taskwork\/[^/]+$/,
   /^\/api\/my-tasks$/,
@@ -161,12 +163,15 @@ const CRM_PROJECT_READ_APIS = Object.freeze([
 const CRM_PROJECT_WRITE_APIS = Object.freeze([
   /^\/api\/taskwork$/, // 任务分配入口（POST 创建 TODO 任务）
   /^\/api\/projects\/[^/]+\/daily$/,
+  /^\/api\/project-board\/projects$/,
+  /^\/api\/project-board\/projects\/[^/]+\/delete$/,
   /^\/api\/tasks\/[^/]+\/(?:accept|progress|submit|review|extension)$/,
   /^\/api\/extensions\/[^/]+\/decision$/,
 ]);
 
 const CRM_PROJECT_PATCH_APIS = Object.freeze([
   /^\/api\/projects\/[^/]+\/members$/,
+  /^\/api\/project-board\/projects\/[^/]+$/,
 ]);
 
 // 合同与财务首版办理：查看、草稿、附件版本、核验、应收、到账和核销。
